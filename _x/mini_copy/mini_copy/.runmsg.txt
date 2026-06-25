@@ -1,0 +1,2 @@
+performing high-level synthesis for kernel: mini_copy
+Log file: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/mini_copy/mini_copy/vitis_hls.log

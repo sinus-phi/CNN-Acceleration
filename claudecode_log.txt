@@ -1,0 +1,815 @@
+Part C — (Fallback) Vivado GUI 블록디자인: system_link 우회
+system_link을 아예 안 거치고 비트스트림을 만드는 길입니다. 단, 결과물은 .bit+.hwh 라서 제공된 XRT 기반 sw/src/main.cpp(.xclbin 필요)와는 안 맞습니다 → 보드 SW를 PYNQ Overlay(Python)나 MMIO로 바꿔야 합니다. "설계가 P&R까지 되는지/비트스트림이 나오는지" 확인용으로는 확실합니다.
+
+Vivado 2025.2 실행 (시작 메뉴 또는 C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat)
+Create Project → RTL Project, Do not specify sources → Part: xc7z020clg400-1 (보드파일 있으면 Boards 탭에서 PYNQ-Z2 선택)
+Settings → IP → Repository → + 로 HLS IP 등록: C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\impl\ip → hls_sobel IP가 카탈로그에 등장
+좌측 IP INTEGRATOR → Create Block Design (이름 예: design_1)
+캔버스에서 +(Add IP) → "ZYNQ7 Processing System" 추가 → 상단의 Run Block Automation 클릭(기본 PS 프리셋 적용; PYNQ-Z2 보드파일 있으면 보드 프리셋 적용)
+PS 더블클릭 → 설정:
+PS-PL Configuration → HP Slave AXI Interface: S AXI HP0, S AXI HP2 체크
+Clock Configuration → PL Fabric Clocks → FCLK_CLK0 = 125 MHz
+GP Master AXI: M AXI GP0 활성(컨트롤용)
++(Add IP) → "hls_sobel" 추가
+상단 Run Connection Automation (All) → 대부분 자동 배선됩니다. 안 되는 부분은 수동으로:
+hls_sobel/s_axi_control ← M_AXI_GP0 (AXI SmartConnect 경유)
+hls_sobel/m_axi_gmem0 → S_AXI_HP0 (SmartConnect)
+hls_sobel/m_axi_gmem1 → S_AXI_HP2 (SmartConnect)
+hls_sobel/ap_clk ← FCLK_CLK0, ap_rst_n ← Processor System Reset의 peripheral_aresetn
+캔버스 빈 곳 우클릭 → Validate Design (에러 없어야 함)
+Sources 패널에서 design_1 우클릭 → Create HDL Wrapper → Let Vivado manage
+좌측 Generate Bitstream 클릭 → 합성+구현+비트스트림 (약 10~20분). 타이밍 못 맞추면 6번에서 FCLK를 100MHz로 낮추세요.
+산출물: *.bit (runs 폴더) + 블록디자인의 *.hwh. PYNQ에서 쓰려면 이 둘이 필요합니다.
+권장 순서
+Part B 먼저 해보세요 — 그게 랩이 요구하는 .xclbin을 그대로 만드는 길이고, "GUI에서는 링크가 되는가"를 바로 검증합니다.
+
+B가 되면: 알려주세요 → 보드 배포/벤치마크 진행
+B도 같은 데서 죽으면: 설치/빌드 문제 확정 → 복구 or Linux/WSL 링크(파일 3개만 옮기면 됨)로 가는 게 빠릅니다. Part C는 "비트스트림만이라도" 확인하고 싶을 때 쓰세요.
+진행하시고 결과(특히 B의 system_link 통과 여부)를 알려주시면 거기서 바로 이어가겠습니다.
+
+GP Master AXI: M AXI GP0 활성(컨트롤용) 이 옵션은 어디서 찾을 수 있어?
+ZYNQ7 PS 블록을 더블클릭하면 뜨는 "Re-customize IP" 창 안에 있습니다.
+
+위치
+ZYNQ7 Processing System 블록 더블클릭 → Re-customize IP 창
+왼쪽 Page Navigator에서 PS-PL Configuration 클릭
+오른쪽 표(트리)에서 펼치기:
+AXI Non Secure Enablement → GP Master AXI Interface → M AXI GP0 interface ☑ 체크
+(HP 포트도 같은 페이지에서) HP Slave AXI Interface → S AXI HP0 interface ☑, S AXI HP2 interface ☑
+팁
+그 PS-PL Configuration 페이지 상단에 검색(Search) 박스가 있습니다. 거기에 GP0, HP0, HP2 를 치면 해당 체크박스가 바로 필터링됩니다 — 트리 펼치기보다 이게 제일 확실합니다.
+버전에 따라 M AXI GP0가 AXI Non Secure Enablement 하위가 아니라 바로 보일 수 있는데, 검색으로 찾으면 동일합니다.
+참고 (이미 켜져 있을 수 있음)
+Run Block Automation(보드 프리셋)을 돌렸다면 M_AXI_GP0는 보통 기본으로 활성되어 있습니다. PS 블록에 이미 M_AXI_GP0 포트가 보이면 추가로 건드릴 필요 없습니다.
+또 나중에 Run Connection Automation으로 hls_sobel/s_axi_control을 연결할 때 Vivado가 필요한 GP 마스터를 자동으로 켜주기도 합니다.
+즉 실제로 수동으로 꼭 켜야 하는 건 대개 HP0 / HP2 (S_AXI_HP)* 쪽입니다. GP0는 확인만 하세요.
+연결 끝나면 M_AXI_GP0 → (AXI SmartConnect) → hls_sobel/s_axi_control 로 이어지는지 보시면 됩니다.
+
+General Messages
+[PSU-1]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_0 has negative value -0.051 . PS DDR interfaces might fail when entering negative DQS skew values. 
+[PSU-2]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_1 has negative value -0.006 . PS DDR interfaces might fail when entering negative DQS skew values. 
+[PSU-3]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_2 has negative value -0.009 . PS DDR interfaces might fail when entering negative DQS skew values. 
+[PSU-4]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_3 has negative value -0.033 . PS DDR interfaces might fail when entering negative DQS skew values. 
+
+
+이런 오류가 발생했어. 어떻게 하는게 좋을까?
+Show less
+결론부터: 그건 에러가 아니라 무시해도 되는 경고(General Messages) 입니다. 그대로 진행하세요.
+
+왜 나오나
+PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_* 는 PS의 DDR DQS↔CLK 스큐(보드 PCB 배선 지연) 값입니다.
+PYNQ-Z2 보드 프리셋을 적용하면(=Run Block Automation에서 보드 프리셋 적용) 이 값들이 보드 실측에 맞춰 음수로 들어갑니다. Vivado는 "음수면 DDR이 실패할 수도 있다"고 일반 경고를 띄우지만, PYNQ-Z2/ZedBoard 계열에선 정상 값이고 보드는 잘 동작합니다.
+즉 이 메시지가 떴다는 건 오히려 보드 프리셋이 제대로 적용됐다는 신호입니다.
+어떻게 할까
+값을 건드리지 마세요. 0으로 바꾸거나 양수로 바꾸면 오히려 DDR 타이밍이 틀어집니다. 음수가 맞습니다.
+경고는 무시하고 OK로 창을 닫으세요.
+우리 가속기는 PL → HP 포트 → PS DDR 경로만 쓰고 DDR 컨트롤러 설정은 보드 표준 그대로라, 이 경고는 우리 설계에 영향 없습니다.
+계속 진행: 배선 마무리 → Validate Design → Create HDL Wrapper → Generate Bitstream.
+한 가지 확인만
+혹시 보드 프리셋을 일부러 안 쓰고 PS를 수동 설정 중이라면, PYNQ-Z2는 보드 프리셋(또는 랩 플랫폼의 PS 설정) 을 쓰는 게 맞습니다. DDR을 직접 만질 필요는 전혀 없습니다. 이 경고만 보고 멈추지 마시고 그대로 비트스트림까지 가시면 됩니다.
+
+(참고: 이건 Part C의 순수 Vivado 경로라 결과물이 .bit/.hwh입니다. 앞서 말씀드린 대로 XRT 기반 main.cpp와는 안 맞으니, 이 경로로 끝까지 가면 보드 SW는 PYNQ Overlay/MMIO 방식으로 바꿔야 한다는 점만 염두에 두세요. .xclbin이 목표라면 Part B(또는 복구/Linux 링크)가 정석입니다.)
+
+<task-notification>
+<task-id>br81lcrk8</task-id>
+<tool-use-id>toolu_01Jh5Yv8sFRqMghnFBPb2Tvt</tool-use-id>
+<output-file>C:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\br81lcrk8.output</output-file>
+<status>completed</status>
+<summary>Background command "Generate SSH key and locate bit/hwh files" completed (exit code 0)</summary>
+</task-notification>
+좋아 옵션 C로 bitstream 생성을 완료했어. 이를 기준으로 끝까지 작업을 해줄 수 있어?
+옵션 C로 bitstream까지 나왔으니 끝까지 가보겠습니다. 다만 산출물이 .bit/.hwh라서 XRT 기반 main.cpp 대신 PYNQ Overlay(Python) 로 보드에서 구동하는 게 정석입니다. 그러려면 제가 보드에 접속해서 실행해야 하는데, 먼저 제 환경에서 보드가 실제로 닿는지 확인하겠습니다(아까 ping은 라우팅이 안 됐었음).
+
+Bash Re-test board reachability and check local network interfaces
+IN
+echo "=== ping ==="; ping -n 2 192.168.2.99 2>&1 | tail -5; echo "=== TCP 22 (ssh) reachability ==="; (echo > /dev/tcp/192.168.2.99/22) >/dev/null 2>&1 && echo "port22 OPEN" || echo "port22 CLOSED/unreachable"; echo "=== TCP 80 (http) ==="; (echo > /dev/tcp/192.168.2.99/80) >/dev/null 2>&1 && echo "port80 OPEN" || echo "port80 CLOSED/unreachable"; echo "=== local interfaces ==="; ipconfig 2>/dev/null | grep -iE "IPv4|adapter" | head -30
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== ping ===
+
+Ping statistics for 192.168.2.99:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+=== TCP 22 (ssh) reachability ===
+port22 OPEN
+=== TCP 80 (http) ===
+port80 OPEN
+=== local interfaces ===
+Unknown adapter NordLynx:
+   IPv4 Address. . . . . . . . . . . : 10.5.0.2
+Ethernet adapter Ethernet:
+   IPv4 Address. . . . . . . . . . . : 192.168.2.1
+Ethernet adapter Ethernet 2:
+   IPv4 Address. . . . . . . . . . . : 192.168.56.1
+Unknown adapter Local Area Connection:
+Unknown adapter OpenVPN Data Channel Offload for NordVPN:
+Unknown adapter Local Area Connection 2:
+Unknown adapter OpenVPN Connect DCO Adapter:
+Unknown adapter OpenVPN TAP-Windows6:
+Wireless LAN adapter Local Area Connection* 1:
+Wireless LAN adapter Local Area Connection* 2:
+Wireless LAN adapter Wi-Fi:
+   IPv4 Address. . . . . . . . . . . : 192.168.178.139
+Ethernet adapter Bluetooth Network Connection:
+Ethernet adapter vEthernet (Default Switch):
+   IPv4 Address. . . . . . . . . . . : 172.31.64.1
+Ethernet adapter vEthernet (WSL (Hyper-V firewall)):
+   IPv4 Address. . . . . . . . . . . : 172.23.144.1
+보드가 이제 잘 닿습니다 — ping OK, SSH(22)·HTTP(80) 모두 OPEN, PC에 192.168.2.1(보드와 같은 서브넷) 어댑터도 있네요. 이제 제가 직접 보드를 구동할 수 있습니다. 다만 이 환경엔 sshpass가 없고 PowerShell이 막혀 있어 비밀번호 자동입력이 안 되므로, SSH 키를 한 번만 등록해야 합니다.
+
+키를 생성하고, 동시에 방금 만드신 .bit/.hwh 파일 위치도 찾아보겠습니다.
+
+Bash Generate SSH key and locate bit/hwh files
+IN
+echo "=== generate dedicated SSH key (no passphrase) ==="; yes 2>/dev/null | ssh-keygen -t ed25519 -f ~/.ssh/pynq_z2 -N "" -C "claude-pynq" >/dev/null 2>&1; echo "--- PUBLIC KEY (copy this) ---"; cat ~/.ssh/pynq_z2.pub; echo "=== search for .bit and .hwh created today ==="; find /c/Users/pjw98 -iname "*.bit" -newermt "2026-06-14 18:00" 2>/dev/null | grep -iv "\.backup" | head; echo "--- hwh ---"; find /c/Users/pjw98 -iname "*.hwh" -newermt "2026-06-14 18:00" 2>/dev/null | head
+
+OUT
+Command running in background with ID: br81lcrk8. Output is being written to: C:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\br81lcrk8.output. You will be notified when it completes. To check interim output, use Read on that file path.
+Read C:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\br81lcrk8.output
+Found the bitstream: lab_1_edge/lab_1_edge.runs/impl_1/design_1_wrapper.bit. The .hwh (needed by PYNQ to parse the IP/register map) wasn't found by the time filter — let me locate it in the project, and I'll give you the one-time SSH-key authorize step in parallel.
+
+Bash Locate the .hwh and .xsa in the Vivado project
+IN
+echo "=== .hwh anywhere in the Vivado project ==="; find "/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge" -iname "*.hwh" 2>/dev/null; echo "=== .xsa (export hw) ==="; find "/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge" -iname "*.xsa" 2>/dev/null | head; echo "=== bd hw_handoff dir ==="; find "/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge" -ipath "*hw_handoff*" -name "*.hwh" 2>/dev/null; echo "=== bit files ==="; find "/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge" -iname "*.bit" 2>/dev/null
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== .hwh anywhere in the Vivado project ===
+/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1/bd_0/hw_handoff/design_1_axi_smc_1.hwh
+=== .xsa (export hw) ===
+=== bd hw_handoff dir ===
+/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1/bd_0/hw_handoff/design_1_axi_smc_1.hwh
+=== bit files ===
+/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.runs/impl_1/design_1_wrapper.bit
+Both files exist:
+
+bit: lab_1_edge/lab_1_edge.runs/impl_1/design_1_wrapper.bit
+hwh: lab_1_edge/lab_1_edge.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+Let me confirm the design contains the hls_sobel IP and find its AXI-Lite control base address.
+
+Bash Inspect hwh for hls_sobel IP and control base address
+IN
+HWH="/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh"; echo "=== hls_sobel instances ==="; grep -oiE "FULLNAME=\"[^\"]*sobel[^\"]*\"|INSTANCE=\"[^\"]*sobel[^\"]*\"" "$HWH" | sort -u | head; echo "=== s_axi_control base addr (Range/BASEVALUE near sobel) ==="; grep -iE "hls_sobel|s_axi_control|Control" "$HWH" | grep -iE "BASEVALUE|HIGHVALUE|BASEADDR" | head; echo "=== any MODULE with sobel + addr block ==="; grep -iE "<MODULE |BASEADDR|C_S_AXI_CONTROL_BASEADDR|HP0|HP2" "$HWH" | grep -iE "sobel|HP0|HP2|0x4" | head -20
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== hls_sobel instances ===
+FULLNAME="/hls_sobel_0"
+INSTANCE="hls_sobel_0"
+=== s_axi_control base addr (Range/BASEVALUE near sobel) ===
+        <PARAMETER NAME="C_S_AXI_CONTROL_BASEADDR" VALUE="0x40000000"/>
+        <MEMRANGE ADDRESSBLOCK="Reg" BASENAME="C_S_AXI_CONTROL_BASEADDR" BASEVALUE="0x40000000" HIGHNAME="C_S_AXI_CONTROL_HIGHADDR" HIGHVALUE="0x4000FFFF" INSTANCE="hls_sobel_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI_GP0" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="s_axi_control"/>
+=== any MODULE with sobel + addr block ===
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARADDR"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARBURST"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARCACHE"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARID"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARLEN"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARLOCK"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARPROT"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARQOS"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARREADY"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARSIZE"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_ARVALID"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_AWADDR"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_AWBURST"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_AWCACHE"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_AWID"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_AWLEN"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_AWLOCK"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_AWPROT"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_AWQOS"/>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="S_AXI_HP0_AWREADY"/>
+설계 확인 완료: 블록디자인에 hls_sobel_0 가 있고, AXI-Lite 컨트롤 베이스 주소 0x4000_0000(M_AXI_GP0), HP0/HP2 연결까지 정상입니다. 합성 때 본 레지스터맵(CTRL=+0x00, W=+0x10, H=+0x18, img_in=+0x20, img_out=+0x2c)을 그대로 쓰면 됩니다.
+
+이제 계획은 PYNQ Overlay(Python) 로 보드에서 커널을 구동 → HW 시간/정확도 측정 → SW(CPU 레퍼런스) 및 HLS 예측치와 비교입니다. 제가 끝까지 진행하려면 보드 SSH 접속이 필요한데, 비밀번호 자동입력이 안 되니 SSH 키 1회 등록만 해주세요.
+
+Update Todos
+
+Optimized HLS + csim/synth/cosim + .xo (all done & verified)
+
+Link .xclbin via CLI — blocked by system_link crash; user did Option C (Vivado block design) → design_1_wrapper.bit + design_1.hwh generated
+
+Set up SSH key access to board (user authorizes pubkey on root@192.168.2.99)
+
+Probe board: pynq python lib, FPGA programming path, contiguous-buffer allocator
+
+Copy bit/hwh to board; write PYNQ Overlay Python host (load, alloc, run, time)
+
+Run on board: HW sobel correctness + timing; compare vs CPU SW and HLS predicted latency
+해주실 일 (딱 1개): SSH 키 등록
+비밀번호로 ssh가 되는 터미널(보드 웹 콘솔이나 PowerShell 등)에서 아래를 그대로 실행해 주세요. 비밀번호는 xilinx:
+
+
+ssh root@192.168.2.99 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEKKSy6y1XQH1POCVOCUN0ZNS0GLy4S7w9zORgg19GK1 claude-pynq' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && echo AUTHORIZED_OK"
+AUTHORIZED_OK 가 출력되면 성공입니다.
+만약 root 로그인이 거부되면(Permission denied), 같은 명령을 ssh xilinx@192.168.2.99 ... 로 한 번 더 해주세요. (단 PL 프로그래밍엔 root가 편해서 root가 더 좋습니다. root 거부 시 알려주시면 sudo 방식으로 맞추겠습니다.)
+등록되면 제가 할 일 (자동으로 진행)
+보드 환경 점검: pynq 파이썬 패키지 유무, FPGA 프로그래밍 경로, 연속(contiguous) 버퍼 할당기 확인
+design_1_wrapper.bit + design_1.hwh 를 보드로 복사(같은 베이스명 sobel.bit/sobel.hwh로 정리)
+PYNQ Overlay Python 호스트 작성: 오버레이 로드 → 입출력 버퍼 할당 → BMP 입력 채우기 → W/H·버퍼주소 레지스터 세팅 → ap_start → 완료 폴링 → 결과 회수
+실행 & 측정: HW 커널 시간 / 버퍼 복사 시간 / 정확도(레퍼런스 대비 avg diff) → 보드 CPU SW 및 HLS 예측치(cosim 17,832 cycle@128² ≈ 143µs) 와 비교
+참고로 이 경로는 .bit/.hwh 기반이라 XRT 대신 PYNQ를 씁니다. 만약 보드에 pynq 파이썬 패키지가 없으면 /dev/mem MMIO + 연속버퍼(udmabuf/CMA) 방식으로 우회하겠습니다(가능 여부는 접속 후 바로 확인).
+
+키 등록하고 결과(AUTHORIZED_OK 또는 오류)를 알려주시면 바로 이어서 끝까지 진행하겠습니다.
+
+c:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\sobel_hls.hlscompile_summary
+(base) PS C:\WINDOWS\system32> ssh xilinx@192.168.2.99 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEKKSy6y1XQH1POCVOCUN0ZNS0GLy4S7w9zORgg19GK1 claude-pynq' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && echo AUTHORIZED_OK"
+xilinx@192.168.2.99's password:
+AUTHORIZED_OK
+
+root는 안돼서 xilinx로 했어
+AUTHORIZED_OK — key works for xilinx. Root operations I'll handle with sudo -S (reads the password from stdin, so it stays non-interactive). Let me verify key login and probe the board environment.
+
+Bash Verify key SSH login and probe board environment
+IN
+SSH="ssh -i /c/Users/pjw98/.ssh/pynq_z2 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 xilinx@192.168.2.99"
+$SSH 'echo "=== identity ==="; hostname; id; uname -a; echo "=== python/pynq ==="; which python3; python3 --version; python3 -c "import pynq,sys; print(\"pynq\",pynq.__version__)" 2>&1 | head -3; echo "=== sudo -S test ==="; echo xilinx | sudo -S whoami 2>/dev/null; echo "=== fpga mgr / drivers ==="; ls /sys/class/fpga_manager 2>/dev/null; lsmod 2>/dev/null | grep -iE "zocl|xrt|fclk" ; which xmutil fpgautil xbutil 2>/dev/null; echo "=== mem / cma ==="; grep -i cma /proc/meminfo 2>/dev/null; free -m | head -2'
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== identity ===
+pynq
+uid=1000(xilinx) gid=1000(xilinx) groups=1000(xilinx),4(adm),27(sudo)
+Linux pynq 6.6.10-xilinx-v2024.1-g3c0eca68c652 #1 SMP PREEMPT Sat Apr 27 05:22:24 UTC 2024 armv7l armv7l armv7l GNU/Linux
+=== python/pynq ===
+/usr/bin/python3
+Python 3.10.4
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/xilinx/pynq/__init__.py", line 5, in <module>
+=== sudo -S test ===
+root
+=== fpga mgr / drivers ===
+fpga0
+zocl                  167936  0
+/usr/bin/xbutil
+=== mem / cma ===
+CmaTotal:         131072 kB
+CmaFree:           58608 kB
+               total        used        free      shared  buff/cache   available
+Mem:             491         139         114           1         237         338
+Board is a PYNQ-Z2 (hostname pynq, armv7l, kernel 2024.1), sudo -S works, zocl + xbutil present (XRT is set up), fpga0 manager available, CMA 128 MB (~57 MB free). The pynq Python import errored — but it loaded /home/xilinx/pynq/__init__.py (likely CWD shadowing). Let me get the real import status and the full error from a neutral directory.
+
+Bash Diagnose pynq python availability and XRT device state
+IN
+SSH="ssh -i /c/Users/pjw98/.ssh/pynq_z2 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 xilinx@192.168.2.99"
+$SSH 'cd /tmp; echo "=== pip pynq ==="; pip3 show pynq 2>/dev/null | head -5; echo "=== import from /tmp ==="; python3 -c "import pynq; print(\"PYNQ OK\", pynq.__version__)" 2>&1 | tail -8; echo "=== /home/xilinx/pynq ==="; ls /home/xilinx/pynq 2>/dev/null | head; echo "=== xbutil examine ==="; echo xilinx | sudo -S xbutil examine 2>&1 | head -25'
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== pip pynq ===
+=== import from /tmp ===
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pynq'
+=== /home/xilinx/pynq ===
+_3rdparty
+bitstream.py
+buffer.py
+_cli
+devicetree.py
+gpio.py
+__init__.py
+interrupt.py
+lib
+metadata
+=== xbutil examine ===
+[sudo] password for xilinx: System Configuration
+  OS Name              : Linux
+  Release              : 6.6.10-xilinx-v2024.1-g3c0eca68c652
+  Version              : #1 SMP PREEMPT Sat Apr 27 05:22:24 UTC 2024
+  Machine              : armv7l
+  CPU Cores            : 2
+  Memory               : 491 MB
+  Distribution         : PynqLinux, based on Ubuntu 22.04
+  GLIBC                : 2.35
+  Model                : unknown
+  BIOS vendor          : unknown
+  BIOS version         : unknown
+
+XRT
+  Version              : 2.17.0
+  Branch               : temp
+  Hash                 : a75e9843c875bac0f52d34a1763e39e16fb3c9a7
+  Hash Date            : 2025-05-03 19:32:06
+  ZOCL                 : 2.17.0, a75e9843c875bac0f52d34a1763e39e16fb3c9a7
+  Firmware Version     : N/A
+
+Devices present
+BDF             :  Shell    Logic UUID  Device ID     Device Ready*  
+---------------------------------------------------------------------
+[0000:00:00.0]  :  Pynq-Z2  0x0         user(inst=0)  Yes
+pynq isn't pip-installed (the /home/xilinx/pynq is just source), but XRT 2.17 is fully working — xbutil examine shows the Pynq-Z2 device "Ready: Yes". The board is set up for the XRT/.xclbin flow (matching the lab's main.cpp). PYNQ images usually keep the Python package in a venv — let me check before deciding the path.
+
+Bash Check for pynq venv, xclbinutil, and existing artifacts on board
+IN
+SSH="ssh -i /c/Users/pjw98/.ssh/pynq_z2 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 xilinx@192.168.2.99"
+$SSH 'echo "=== pynq venv? ==="; ls -d /usr/local/share/pynq-venv 2>/dev/null; ls /usr/local/share/pynq-venv/bin/python* 2>/dev/null; echo "=== pynq in any site-packages ==="; find /usr -maxdepth 6 -name "pynq" -type d 2>/dev/null | head; echo "=== overlay/xclbin loaders ==="; ls /usr/local/bin 2>/dev/null | grep -iE "pynq|overlay|fpga|xmutil|xclbin"; which xclbinutil; echo "=== xclbinutil ver ==="; xclbinutil --version 2>&1 | head -3; echo "=== home xclbin/bit files ==="; ls -la /home/xilinx/*.xclbin /home/xilinx/*.bit 2>/dev/null'
+
+OUT
+Exit code 2
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== pynq venv? ===
+/usr/local/share/pynq-venv
+/usr/local/share/pynq-venv/bin/python
+/usr/local/share/pynq-venv/bin/python3
+/usr/local/share/pynq-venv/bin/python3.10
+=== pynq in any site-packages ===
+=== overlay/xclbin loaders ===
+pynq_hostname.sh
+/usr/bin/xclbinutil
+=== xclbinutil ver ===
+       XRT Build Version: 2.17.0
+    Build Version Branch: temp
+      Build Version Hash: a75e9843c875bac0f52d34a1763e39e16fb3c9a7
+=== home xclbin/bit files ===
+There's a pynq venv at /usr/local/share/pynq-venv. Let me confirm pynq imports there (it usually needs root for PL access).
+
+Bash Verify pynq Overlay/allocate import in venv with root
+IN
+SSH="ssh -i /c/Users/pjw98/.ssh/pynq_z2 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 xilinx@192.168.2.99"
+$SSH 'PY=/usr/local/share/pynq-venv/bin/python3; echo "=== import pynq (sudo, venv) ==="; echo xilinx | sudo -S $PY -c "import pynq; from pynq import Overlay, allocate; print(\"PYNQ\", pynq.__version__)" 2>&1 | tail -6; echo "=== pynq pl_server / device ==="; echo xilinx | sudo -S $PY -c "from pynq import Device; print([d.name for d in Device.devices])" 2>&1 | tail -4'
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== import pynq (sudo, venv) ===
+[sudo] password for xilinx: PYNQ 3.1.1
+=== pynq pl_server / device ===
+/home/xilinx/pynq/pl_server/device.py:56: UserWarning: No devices found, is the XRT environment sourced?
+  warnings.warn(
+[]
+PYNQ 3.1.1 imports — but Device.devices is empty because the XRT environment isn't sourced. PYNQ 3.1 uses the XRT/zocl backend. Let me find and source XRT, then re-check the device.
+
+Bash Find XRT setup and re-check PYNQ device list with XRT sourced
+IN
+SSH="ssh -i /c/Users/pjw98/.ssh/pynq_z2 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 xilinx@192.168.2.99"
+$SSH 'echo "=== find XRT setup.sh ==="; ls /usr/local/xrt/setup.sh /opt/xilinx/xrt/setup.sh /etc/profile.d/*xrt* 2>/dev/null; echo "XILINX_XRT=$XILINX_XRT"; echo "=== source xrt + device list ==="; PY=/usr/local/share/pynq-venv/bin/python3; echo xilinx | sudo -S bash -c "source /usr/local/xrt/setup.sh >/dev/null 2>&1; $PY -c \"from pynq import Device; print([d.name for d in Device.devices])\"" 2>&1 | tail -5'
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== find XRT setup.sh ===
+/etc/profile.d/xrt_setup.sh
+XILINX_XRT=
+=== source xrt + device list ===
+[sudo] password for xilinx: /home/xilinx/pynq/pl_server/device.py:56: UserWarning: No devices found, is the XRT environment sourced?
+  warnings.warn(
+[]
+계속해줘
+XRT setup is at /etc/profile.d/xrt_setup.sh (I sourced the wrong path). Let me source the correct one and re-check the device.
+
+Bash Source correct XRT setup and re-check PYNQ devices
+IN
+SSH="ssh -i /c/Users/pjw98/.ssh/pynq_z2 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 xilinx@192.168.2.99"
+$SSH 'PY=/usr/local/share/pynq-venv/bin/python3; echo xilinx | sudo -S bash -c "source /etc/profile.d/xrt_setup.sh; echo XILINX_XRT=\$XILINX_XRT; $PY -c \"from pynq import Device; print([d.name for d in Device.devices])\"" 2>&1 | grep -vE "password|warn|UserWarning" | tail -6'
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+['Pynq-Z2']
+PYNQ now detects the device: ['Pynq-Z2']. The PYNQ Overlay path is viable. Let me copy the bitstream + hwh to the board (renamed to a matching stem so PYNQ can pair them) and do a load test that dumps the kernel's register map.
+
+Update Todos
+
+Optimized HLS + csim/synth/cosim + .xo (all done & verified)
+
+Option C: Vivado block design → design_1_wrapper.bit + design_1.hwh
+
+SSH key access to board (xilinx@192.168.2.99, sudo -S for root)
+
+Probe board: PYNQ 3.1.1 venv OK, XRT 2.17 device 'Pynq-Z2' detected, CMA 128MB
+
+Copy bit/hwh (as sobel.bit/sobel.hwh); load overlay + dump register map
+
+Write PYNQ host (alloc buffers, run kernel, time kernel + copies)
+
+Benchmark: HW correctness + timing vs CPU SW vs HLS predicted latency
+Bash Copy bit and hwh to board as sobel.bit/sobel.hwh
+IN
+KEY=/c/Users/pjw98/.ssh/pynq_z2
+SSH="ssh -i $KEY -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 xilinx@192.168.2.99"
+BIT="/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.runs/impl_1/design_1_wrapper.bit"
+HWH="/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh"
+$SSH 'mkdir -p /home/xilinx/sobel'
+scp -i $KEY -o StrictHostKeyChecking=accept-new "$BIT" xilinx@192.168.2.99:/home/xilinx/sobel/sobel.bit
+scp -i $KEY -o StrictHostKeyChecking=accept-new "$HWH" xilinx@192.168.2.99:/home/xilinx/sobel/sobel.hwh
+$SSH 'ls -la /home/xilinx/sobel/'
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+total 4212
+drwxrwxr-x 2 xilinx xilinx    4096 May  3 18:05 .
+drwxr-x--- 6 xilinx xilinx    4096 May  3 18:05 ..
+-rw-r--r-- 1 xilinx xilinx 4045692 May  3 18:05 sobel.bit
+-rw-r--r-- 1 xilinx xilinx  256395 May  3 18:05 sobel.hwh
+Files are on the board. Now let me write a load-test script (locally, then copy) that programs the overlay and dumps the kernel's register map.
+
+Bash Load overlay on board and dump ip_dict + register map
+IN
+cat > /tmp/test_load.py <<'PYEOF'
+from pynq import Overlay
+ol = Overlay('/home/xilinx/sobel/sobel.bit')
+print("=== ip_dict ===")
+for k, v in ol.ip_dict.items():
+    print(k, "phys=", hex(v.get('phys_addr', 0)), "range=", hex(v.get('addr_range', 0)), "type=", v.get('type'))
+# find the sobel IP key
+key = [k for k in ol.ip_dict if 'sobel' in k.lower()]
+print("=== sobel key:", key)
+if key:
+    ip = getattr(ol, key[0])
+    print("=== register_map ===")
+    print(ip.register_map)
+PYEOF
+KEY=/c/Users/pjw98/.ssh/pynq_z2
+scp -i $KEY -o StrictHostKeyChecking=accept-new /tmp/test_load.py xilinx@192.168.2.99:/home/xilinx/sobel/test_load.py
+ssh -i $KEY -o StrictHostKeyChecking=accept-new xilinx@192.168.2.99 'cd /home/xilinx/sobel; echo xilinx | sudo -S bash -c "source /etc/profile.d/xrt_setup.sh; /usr/local/share/pynq-venv/bin/python3 test_load.py" 2>&1 | grep -vE "password for|UserWarning|warnings.warn" | tail -40'
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+hls_sobel_0 phys= 0x40000000 range= 0x10000 type= xilinx.com:hls:hls_sobel:1.0
+processing_system7_0 phys= 0x0 range= 0x0 type= xilinx.com:ip:processing_system7:5.5
+=== sobel key: ['hls_sobel_0']
+=== register_map ===
+RegisterMap {
+  CTRL = Register(AP_START=0, AP_DONE=0, AP_IDLE=1, AP_READY=0, AP_CONTINUE=0, RESERVED_1=0, AUTO_RESTART=0, RESERVED_2=0, INTERRUPT=0, RESERVED_3=0),
+  GIER = Register(Enable=0, RESERVED=0),
+  IP_IER = Register(CHAN0_INT_EN=0, CHAN1_INT_EN=0, RESERVED_0=0),
+  IP_ISR = Register(CHAN0_INT_ST=0, CHAN1_INT_ST=0, RESERVED_0=0),
+  W = Register(W=write-only),
+  H = Register(H=write-only),
+  img_in_1 = Register(img_in=write-only),
+  img_in_2 = Register(img_in=write-only),
+  img_out_1 = Register(img_out=write-only),
+  img_out_2 = Register(img_out=write-only)
+}
+The overlay loads, the PL is programmed, and the kernel register map matches exactly (CTRL/W/H/img_in/img_out, currently AP_IDLE=1). Now let me write the full PYNQ host: allocate buffers, drive the kernel, time each phase, and verify against a numpy reference across several image sizes.
+
+Bash Run full PYNQ sobel host: HW timing + correctness across sizes
+IN
+cat > /tmp/sobel_host.py <<'PYEOF'
+import numpy as np, time
+from pynq import Overlay, allocate
+
+ol = Overlay('/home/xilinx/sobel/sobel.bit')
+ip = ol.hls_sobel_0
+
+# register offsets (from HLS s_axilite map)
+R_CTRL, R_W, R_H = 0x00, 0x10, 0x18
+R_IN_LO, R_IN_HI = 0x20, 0x24
+R_OUT_LO, R_OUT_HI = 0x2c, 0x30
+
+GR, GG, GB = 0.21875, 0.71875, 0.0625
+
+def ref_sobel(rgb):
+    H, W, _ = rgb.shape
+    gray = rgb[:,:,0]*GR + rgb[:,:,1]*GG + rgb[:,:,2]*GB   # 0..255 float
+    g = np.zeros((H+2, W+2), dtype=np.float64)
+    g[1:H+1, 1:W+1] = gray
+    def at(dy, dx): return g[1+dy:1+dy+H, 1+dx:1+dx+W]
+    gx = (at(-1,-1)-at(-1,1)) + 2*(at(0,-1)-at(0,1)) + (at(1,-1)-at(1,1))
+    gy = (at(-1,-1)+2*at(-1,0)+at(-1,1)) - (at(1,-1)+2*at(1,0)+at(1,1))
+    r = (np.abs(gx)+np.abs(gy))/4.0
+    return r.astype(np.uint8)
+
+def run_hw(rgb):
+    H, W, _ = rgb.shape
+    N = H*W
+    inb  = allocate(shape=(N,), dtype=np.uint32)
+    outb = allocate(shape=(N,), dtype=np.uint8)
+    # pack pixels r|g<<8|b<<16  (== pixel_t little-endian)
+    t0 = time.perf_counter()
+    flat = rgb.reshape(-1,3).astype(np.uint32)
+    inb[:] = flat[:,0] | (flat[:,1]<<8) | (flat[:,2]<<16)
+    t1 = time.perf_counter()
+    inb.sync_to_device()
+    t2 = time.perf_counter()
+    ip.write(R_W, int(W)); ip.write(R_H, int(H))
+    a_in, a_out = inb.device_address, outb.device_address
+    ip.write(R_IN_LO,  a_in  & 0xffffffff); ip.write(R_IN_HI,  (a_in >>32)&0xffffffff)
+    ip.write(R_OUT_LO, a_out & 0xffffffff); ip.write(R_OUT_HI, (a_out>>32)&0xffffffff)
+    t3 = time.perf_counter()
+    ip.write(R_CTRL, 1)                      # AP_START
+    while (ip.read(R_CTRL) & 0x2) == 0:       # wait AP_DONE
+        pass
+    t4 = time.perf_counter()
+    outb.sync_from_device()
+    res = np.array(outb).reshape(H, W)
+    t5 = time.perf_counter()
+    timings = dict(fill=t1-t0, sync_in=t2-t1, regs=t3-t2, kernel=t4-t3, sync_out=t5-t4)
+    inb.freebuffer(); outb.freebuffer()
+    return res, timings
+
+print("%-12s %10s %10s %10s %10s %10s | %10s | %8s" %
+      ("size","fill_ms","syncIn_ms","kernel_ms","syncOut_ms","hwTot_ms","ref_ms","avgdiff"))
+rng = np.random.default_rng(1)
+for (W,H) in [(128,128),(256,256),(512,512),(1024,1024)]:
+    rgb = rng.integers(0,256,size=(H,W,3),dtype=np.uint8)
+    res, t = run_hw(rgb)
+    ts = time.perf_counter(); ref = ref_sobel(rgb); tref = (time.perf_counter()-ts)*1000
+    diff = np.abs(res.astype(np.int32)-ref.astype(np.int32))
+    avgdiff = diff.sum()/(W*H)
+    hwtot = (t['fill']+t['sync_in']+t['regs']+t['kernel']+t['sync_out'])*1000
+    print("%-12s %10.3f %10.3f %10.3f %10.3f %10.3f | %10.3f | %8.4f" %
+          (f"{W}x{H}", t['fill']*1000, t['sync_in']*1000, t['kernel']*1000,
+           t['sync_out']*1000, hwtot, tref, avgdiff))
+PYEOF
+KEY=/c/Users/pjw98/.ssh/pynq_z2
+scp -i $KEY -o StrictHostKeyChecking=accept-new /tmp/sobel_host.py xilinx@192.168.2.99:/home/xilinx/sobel/sobel_host.py
+ssh -i $KEY -o StrictHostKeyChecking=accept-new xilinx@192.168.2.99 'cd /home/xilinx/sobel; echo xilinx | sudo -S bash -c "source /etc/profile.d/xrt_setup.sh; /usr/local/share/pynq-venv/bin/python3 sobel_host.py" 2>&1 | grep -vE "password for|UserWarning|warnings.warn" | tail -20'
+
+OUT
+Command running in background with ID: bwn5nu3mr. Output is being written to: C:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\bwn5nu3mr.output. You will be notified when it completes. To check interim output, use Read on that file path.
+Read C:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\bwn5nu3mr.output
+The run is still in progress (first overlay load + numpy on a 667 MHz dual-core ARM is slow). Let me check the output.
+
+Read C:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\bwn5nu3mr.output
+While the board run completes (slow ARM), let me prepare the faithful scalar-C SW baseline driver (the lab's reference timed on the board's CPU), ready to compile once HW correctness is confirmed.
+
+Write c:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\sw\sw_bench.cpp
+38 lines
+/*
+ * Standalone CPU (scalar-C) baseline for the Sobel reference, timed on the
+ * board's Cortex-A9. Mirrors the SW side of the lab's comparison: it runs the
+ * provided ref_sobel() on a random image and reports wall-clock time.
+ *
+ *   ./sw_bench <width> <height> [reps]
+ */
+#include "util.h"
+#include "ref_sobel.h"
+
+int main(int argc, char **argv)
+{
+	if (argc < 3) {
+		printf("usage: %s <width> <height> [reps]\n", argv[0]);
+		return 1;
+	}
+	int W = atoi(argv[1]);
+	int H = atoi(argv[2]);
+	int reps = (argc > 3) ? atoi(argv[3]) : 1;
+
+	srand(1);
+	bitmap_t *bm = randBMP(W, H);
+
+	double best = 1e30, sum = 0.0;
+	for (int i = 0; i < reps; i++) {
+		struct timespec t0 = mtick();
+		bitmap_t *out = ref_sobel(bm);
+		double ms = mtock(t0);
+		if (ms < best) best = ms;
+		sum += ms;
+		freeBMP(out);
+	}
+	printf("SW_RESULT %dx%d reps=%d best_ms=%.3f avg_ms=%.3f\n",
+	       W, H, reps, best, sum / reps);
+	freeBMP(bm);
+	return 0;
+}
+Let me check the HW benchmark result.
+
+Read C:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\bwn5nu3mr.output
+The board run is still going (PYNQ overlay load + numpy references on the ARM core take a while). Let me wait for it efficiently.
+
+The board run is buffering its output until the Python process exits (stdout to a pipe), so results will arrive all at once when it completes. The overlay programmed successfully and the register map is correct, so the kernel is live — I'm now waiting on the timed run across the four image sizes. I'll continue the moment it returns.
+
+<task-notification>
+<task-id>bwn5nu3mr</task-id>
+<tool-use-id>toolu_011i6Xn1QALX1uF8SUurAzxx</tool-use-id>
+<output-file>C:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\bwn5nu3mr.output</output-file>
+<status>completed</status>
+<summary>Background command "Run full PYNQ sobel host: HW timing + correctness across sizes" completed (exit code 0)</summary>
+</task-notification>
+c:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\bwn5nu3mr.output
+이제 상태확인해서 마저 진행해줘. 최종결과는 마크다운 문서로 제공해줘
+Read C:\Users\pjw98\AppData\Local\Temp\claude\c--Users-pjw98-Documents-TUM-SS26-CNN-PL-SS26\5128e724-c948-4fbf-a396-2e7ba14ef0bb\tasks\bwn5nu3mr.output
+Let me check whether the board process is still running or hung.
+
+Bash Check if board python process is still running or hung
+IN
+KEY=/c/Users/pjw98/.ssh/pynq_z2
+SSH="ssh -i $KEY -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 xilinx@192.168.2.99"
+$SSH 'echo "=== python procs ==="; ps -eo pid,etime,cmd 2>/dev/null | grep -iE "sobel_host|pynq-venv" | grep -v grep; echo "=== load ==="; uptime; echo "=== any output file? ==="; ls -la /home/xilinx/sobel/'
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== python procs ===
+  396    01:00:55 /usr/local/share/pynq-venv/bin/python3 /usr/local/share/pynq-venv/bin/jupyter-notebook --no-browser --allow-root
+ 1289       54:43 /usr/local/share/pynq-venv/bin/python3 -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kernel-b3e42123-52c1-4b57-b1a8-29698d0c5c41.json
+ 5517       10:24 sudo -S bash -c source /etc/profile.d/xrt_setup.sh; /usr/local/share/pynq-venv/bin/python3 sobel_host.py
+ 5525       10:23 /usr/local/share/pynq-venv/bin/python3 sobel_host.py
+=== load ===
+ 18:18:13 up  1:01,  1 user,  load average: 1.01, 0.96, 0.61
+=== any output file? ===
+total 4224
+drwxrwxr-x 2 xilinx xilinx    4096 May  3 18:07 .
+drwxr-x--- 6 xilinx xilinx    4096 May  3 18:05 ..
+-rw-r--r-- 1 root   root      3389 May  3 18:08 loaded.xclbin
+-rw-r--r-- 1 xilinx xilinx 4045692 May  3 18:05 sobel.bit
+-rw-r--r-- 1 xilinx xilinx    2693 May  3 18:07 sobel_host.py
+-rw-r--r-- 1 xilinx xilinx  256395 May  3 18:05 sobel.hwh
+-rw-r--r-- 1 xilinx xilinx     445 May  3 18:05 test_load.py
+The process has been hung for 10+ minutes spinning on the AP_DONE poll (load avg ~1.0, one core pegged) — the kernel never signaled done. This strongly suggests its m_axi transactions aren't completing (likely an address-mapping issue in the hand-built block design, or the kernel didn't start). Let me kill it and run a timed diagnostic that dumps the control-register state.
+
+Bash Kill hung process and run timed kernel diagnostic
+IN
+cat > /tmp/diag.py <<'PYEOF'
+import numpy as np, time
+from pynq import Overlay, allocate
+ol = Overlay('/home/xilinx/sobel/sobel.bit')
+ip = ol.hls_sobel_0
+W=H=16; N=W*H
+inb=allocate((N,),np.uint32); outb=allocate((N,),np.uint8)
+rng=np.random.default_rng(1)
+rgb=rng.integers(0,256,(H,W,3),np.uint8).reshape(-1,3).astype(np.uint32)
+inb[:]=rgb[:,0]|(rgb[:,1]<<8)|(rgb[:,2]<<16); outb[:]=0
+inb.sync_to_device(); outb.sync_to_device()
+print("in_addr=%#x out_addr=%#x"%(inb.device_address,outb.device_address))
+ip.write(0x10,W); ip.write(0x18,H)
+ip.write(0x20,inb.device_address&0xffffffff); ip.write(0x24,inb.device_address>>32)
+ip.write(0x2c,outb.device_address&0xffffffff); ip.write(0x30,outb.device_address>>32)
+print("CTRL before:",hex(ip.read(0x00)),"(bit0=START bit1=DONE bit2=IDLE)")
+ip.write(0x00,1)
+t0=time.time(); done=False
+while time.time()-t0<3.0:
+    if ip.read(0x00)&0x2: done=True; break
+print("done=%s elapsed=%.4f CTRL after=%s"%(done,time.time()-t0,hex(ip.read(0x00))))
+outb.sync_from_device()
+print("out[:8]=",np.array(outb[:8]).tolist())
+PYEOF
+KEY=/c/Users/pjw98/.ssh/pynq_z2
+SSH="ssh -i $KEY -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 xilinx@192.168.2.99"
+$SSH 'echo xilinx | sudo -S kill -9 5525 5517 2>/dev/null; sleep 1; echo killed'
+scp -i $KEY -o StrictHostKeyChecking=accept-new /tmp/diag.py xilinx@192.168.2.99:/home/xilinx/sobel/diag.py
+$SSH 'cd /home/xilinx/sobel; echo xilinx | sudo -S bash -c "source /etc/profile.d/xrt_setup.sh; timeout 60 /usr/local/share/pynq-venv/bin/python3 diag.py" 2>&1 | grep -vE "password for|UserWarning|warnings.warn" | tail -20'
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+killed
+CTRL before: 0x4 (bit0=START bit1=DONE bit2=IDLE)
+done=False elapsed=3.0000 CTRL after=0x0
+out[:8]= [0, 0, 0, 0, 0, 0, 0, 0]
+Key diagnosis: CTRL went 0x4 (IDLE) → 0x0 after start (IDLE cleared, but DONE never set) and output stayed zero. So the kernel started and is hanging mid-execution on an m_axi transaction that never gets a response — i.e., the kernel's m_axi_gmem0/gmem1 masters aren't mapped to the PS DDR in the block design's address map. Let me confirm by inspecting the address segments in the .hwh.
+
+Bash Inspect hwh for kernel m_axi address segments to DDR
+IN
+HWH="/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh"
+echo "=== MEMRANGE entries where hls_sobel is master (m_axi_gmem*) ==="; grep -iE "MEMRANGE" "$HWH" | grep -iE "gmem|hls_sobel" | head
+echo; echo "=== all MEMRANGE mastered by m_axi_gmem0/gmem1 ==="; grep -iE 'MASTERBUSINTERFACE="m_axi_gmem' "$HWH" | head
+echo; echo "=== HP0/HP2 DDR slave segments present at all? ==="; grep -iE "S_AXI_HP0|S_AXI_HP2|HP0_DDR|HP2_DDR" "$HWH" | grep -iE "MEMRANGE|SLAVEBUSINTERFACE|ADDRESSBLOCK" | head
+echo; echo "=== count memranges ==="; grep -c "MEMRANGE" "$HWH"
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== MEMRANGE entries where hls_sobel is master (m_axi_gmem*) ===
+        <MEMRANGE ADDRESSBLOCK="HP0_DDR_LOWOCM" BASENAME="C_BASEADDR" BASEVALUE="0x00000000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x1FFFFFFF" INSTANCE="processing_system7_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="m_axi_gmem0" MEMTYPE="MEMORY" SLAVEBUSINTERFACE="S_AXI_HP0"/>
+        <MEMRANGE ADDRESSBLOCK="Reg" BASENAME="C_S_AXI_CONTROL_BASEADDR" BASEVALUE="0x40000000" HIGHNAME="C_S_AXI_CONTROL_HIGHADDR" HIGHVALUE="0x4000FFFF" INSTANCE="hls_sobel_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI_GP0" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="s_axi_control"/>
+
+=== all MEMRANGE mastered by m_axi_gmem0/gmem1 ===
+        <MEMRANGE ADDRESSBLOCK="HP0_DDR_LOWOCM" BASENAME="C_BASEADDR" BASEVALUE="0x00000000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x1FFFFFFF" INSTANCE="processing_system7_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="m_axi_gmem0" MEMTYPE="MEMORY" SLAVEBUSINTERFACE="S_AXI_HP0"/>
+
+=== HP0/HP2 DDR slave segments present at all? ===
+        <MEMRANGE ADDRESSBLOCK="HP0_DDR_LOWOCM" BASENAME="C_BASEADDR" BASEVALUE="0x00000000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x1FFFFFFF" INSTANCE="processing_system7_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="m_axi_gmem0" MEMTYPE="MEMORY" SLAVEBUSINTERFACE="S_AXI_HP0"/>
+        <ADDRESSBLOCK ACCESS="" INTERFACE="S_AXI_HP2" NAME="HP2_DDR_LOWOCM" RANGE="536870912" USAGE="memory"/>
+        <ADDRESSBLOCK ACCESS="" INTERFACE="S_AXI_HP0" NAME="HP0_DDR_LOWOCM" RANGE="536870912" USAGE="memory"/>
+
+=== count memranges ===
+2
+Root cause found. The .hwh shows only 2 address mappings:
+
+m_axi_gmem0 → S_AXI_HP0 → DDR 0x0–0x1FFFFFFF ✓ (input reads work)
+M_AXI_GP0 → control 0x40000000 ✓
+But m_axi_gmem1 (the output port) has NO address segment assigned — S_AXI_HP2 exists but isn't mapped. So when the kernel writes img_out via gmem1, the AXI write reaches nowhere → no response → kernel hangs (exactly what we saw: IDLE→running, never DONE, output all zeros). In your block design the Address Editor left m_axi_gmem1 unassigned.
+
+Good news: this is a pure-Vivado fix I can do via batch TCL (Vivado itself works fine — only system_link was broken). I'll assign the address and regenerate the bitstream via CLI, no GUI needed from you.
+
+⚠️ One thing: please close Vivado if it's still open on the lab_1_edge project, so I can open it in batch (otherwise it's lock-protected). Let me check for a lock and run the address fix.
+
+Bash Assign missing gmem1 address via Vivado batch TCL
+IN
+cat > /c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/fix_addr.tcl <<'TCL'
+set proj C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.xpr
+open_project $proj
+open_bd_design [get_files design_1.bd]
+puts "=== BEFORE: assigned segs ==="
+foreach s [get_bd_addr_segs] { puts "  $s" }
+assign_bd_address
+puts "=== AFTER: assigned segs ==="
+foreach s [get_bd_addr_segs] { catch { puts "  $s  off=[get_property OFFSET $s] range=[get_property RANGE $s]" } }
+validate_bd_design
+save_bd_design
+puts "ASSIGN_DONE_OK"
+TCL
+echo "=== lock files? ==="; find "/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge" -iname "*.lck" -o -iname "*.lock" 2>/dev/null | head
+cd "/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26"
+cmd.exe //c "call C:\AMDDesignTools\2025.2\Vivado\settings64.bat && vivado -mode batch -source fix_addr.tcl -nojournal -nolog" 2>&1 | grep -vE "^\s*$" | tail -45
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+=== lock files? ===
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu216ld:part0:2.0 available at C:/AMDDesignTools/2025.2/data/xhub/boards\XilinxBoardStore\boards\Xilinx\zcu216ld\production\2.0\board.xml as part xczu59dr-ffvf1760-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670:part0:2.0 available at C:/AMDDesignTools/2025.2/data/xhub/boards\XilinxBoardStore\boards\Xilinx\zcu670\2.0\board.xml as part xczu67dr-fsve1156-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670ld:part0:1.0 available at C:/AMDDesignTools/2025.2/data/xhub/boards\XilinxBoardStore\boards\Xilinx\zcu670ld\1.0\board.xml as part xczu57dr-fsve1156-2-i specified in board_part file is either invalid or not available
+WARNING: [Project 1-5713] Board part 'tul.com.tw:pynq-z2:part0:1.0' set for the project  is not found. BoardPart property will be unset. Please select board from latest repo build 
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/hw/sobel_hls/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2025.2/Vivado/data/ip'.
+open_project: Time (s): cpu = 00:00:22 ; elapsed = 00:00:21 . Memory (MB): peak = 577.922 ; gain = 259.961
+# open_bd_design C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.srcs/sources_1/bd/design_1/design_1.bd
+Reading block design file <C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.srcs/sources_1/bd/design_1/design_1.bd>...
+Adding component instance block -- xilinx.com:ip:processing_system7:5.5 - processing_system7_0
+Adding component instance block -- xilinx.com:hls:hls_sobel:1.0 - hls_sobel_0
+Adding component instance block -- xilinx.com:ip:smartconnect:1.0 - axi_smc
+Adding component instance block -- xilinx.com:ip:proc_sys_reset:5.0 - rst_ps7_0_125M
+Adding component instance block -- xilinx.com:ip:axi_interconnect:2.1 - axi_mem_intercon
+Adding component instance block -- xilinx.com:ip:axi_crossbar:2.1 - xbar
+Adding component instance block -- xilinx.com:ip:axi_protocol_converter:2.1 - auto_pc
+Adding component instance block -- xilinx.com:ip:axi_dwidth_converter:2.1 - auto_us
+Excluding slave segment /processing_system7_0/S_AXI_HP2/HP2_DDR_LOWOCM from address space /hls_sobel_0/Data_m_axi_gmem0.
+Successfully read diagram <design_1> from block design file <C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.srcs/sources_1/bd/design_1/design_1.bd>
+open_bd_design: Time (s): cpu = 00:00:02 ; elapsed = 00:00:09 . Memory (MB): peak = 642.777 ; gain = 41.473
+# puts "=== BEFORE: assigned segs ==="
+=== BEFORE: assigned segs ===
+# foreach s [get_bd_addr_segs] { puts "  $s" }
+  /hls_sobel_0/Data_m_axi_gmem0/SEG_processing_system7_0_HP0_DDR_LOWOCM
+  /hls_sobel_0/s_axi_control/Reg
+  /processing_system7_0/Data/SEG_hls_sobel_0_Reg
+  /processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM
+  /processing_system7_0/S_AXI_HP2/HP2_DDR_LOWOCM
+# assign_bd_address
+INFO: [BD 41-3093] Triggering Legacy Auto Assign Algorithm
+# puts "=== AFTER: assigned segs ==="
+=== AFTER: assigned segs ===
+# foreach s [get_bd_addr_segs] { catch { puts "  $s  off=[get_property OFFSET $s] range=[get_property RANGE $s]" } }
+  /hls_sobel_0/Data_m_axi_gmem0/SEG_processing_system7_0_HP0_DDR_LOWOCM  off=0x0000000000000000 range=0x0000000020000000
+  /hls_sobel_0/s_axi_control/Reg  off= range=0x00010000
+  /processing_system7_0/Data/SEG_hls_sobel_0_Reg  off=0x40000000 range=0x00010000
+  /processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM  off= range=0x20000000
+  /processing_system7_0/S_AXI_HP2/HP2_DDR_LOWOCM  off= range=0x20000000
+# validate_bd_design
+INFO: [BD 5-320] Validate design is not run, since the design is already validated.
+# save_bd_design
+# puts "ASSIGN_DONE_OK"
+ASSIGN_DONE_OK
+INFO: [Common 17-206] Exiting Vivado at Sun Jun 14 22:44:41 2026...
+Deeper finding — the log shows m_axi_gmem1 has no address space at all, and only gmem0→HP0 exists. So m_axi_gmem1 was never connected in the block design (not just unassigned). That's why assign_bd_address couldn't map it and the kernel hangs on output writes. HP2 is enabled (its slave segment exists), so I just need to wire gmem1→HP2 and assign it. Let me do that via TCL automation.
+
+Bash Connect gmem1 to HP2 via BD automation and assign address
+IN
+cat > /c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/fix_conn.tcl <<'TCL'
+open_project C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.xpr
+open_bd_design [get_files design_1.bd]
+set net [get_bd_intf_nets -quiet -of_objects [get_bd_intf_pins hls_sobel_0/m_axi_gmem1]]
+puts "GMEM1_NET_BEFORE=[list $net]"
+if {$net eq ""} {
+  puts "gmem1 unconnected -> applying automation to S_AXI_HP2"
+  if {[catch {
+    apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config { \
+      Clk_master {Auto} Clk_slave {Auto} Clk_xbar {Auto} \
+      Master {/hls_sobel_0/m_axi_gmem1} Slave {/processing_system7_0/S_AXI_HP2} \
+      ddr_seg {Auto} intc_ip {Auto} master_apm {0} } \
+      [get_bd_intf_pins hls_sobel_0/m_axi_gmem1]
+  } err]} { puts "AUTOMATION_ERR: $err" }
+}
+assign_bd_address
+puts "=== FINAL segs ==="
+foreach s [get_bd_addr_segs] { catch { puts "  $s off=[get_property OFFSET $s] range=[get_property RANGE $s]" } }
+validate_bd_design
+save_bd_design
+puts "FIX_DONE_OK"
+TCL
+cd "/c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26"
+cmd.exe //c "call C:\AMDDesignTools\2025.2\Vivado\settings64.bat && vivado -mode batch -source fix_conn.tcl -nojournal -nolog" 2>&1 | grep -iE "GMEM1_NET|automation|AUTOMATION_ERR|gmem1|FINAL|SEG_|FIX_DONE|ERROR|CRITICAL" | tail -40
+
+OUT
+/c/Users/pjw98/.bashrc: line 1: $'\377\376export': command not found
+# set net [get_bd_intf_nets -quiet -of_objects [get_bd_intf_pins hls_sobel_0/m_axi_gmem1]]
+# puts "GMEM1_NET_BEFORE=[list $net]"
+GMEM1_NET_BEFORE={}
+#   puts "gmem1 unconnected -> applying automation to S_AXI_HP2"
+#     apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config { \
+#       Master {/hls_sobel_0/m_axi_gmem1} Slave {/processing_system7_0/S_AXI_HP2} \
+#       [get_bd_intf_pins hls_sobel_0/m_axi_gmem1]
+#   } err]} { puts "AUTOMATION_ERR: $err" }
+gmem1 unconnected -> applying automation to S_AXI_HP2
+Slave segment '/processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM' is being assigned into address space '/hls_sobel_0/Data_m_axi_gmem1' at <0x0000_0000 [ 256M ]>.
+Slave segment '/processing_system7_0/S_AXI_HP2/HP2_DDR_LOWOCM' is being assigned into address space '/hls_sobel_0/Data_m_axi_gmem1' at <0x1000_0000 [ 256M ]>.
+# puts "=== FINAL segs ==="
+=== FINAL segs ===
+  /hls_sobel_0/Data_m_axi_gmem0/SEG_processing_system7_0_HP0_DDR_LOWOCM off=0x0000000000000000 range=0x0000000020000000
+  /hls_sobel_0/Data_m_axi_gmem1/SEG_processing_system7_0_HP0_DDR_LOWOCM off=0x0000000000000000 range=0x0000000010000000
+  /hls_sobel_0/Data_m_axi_gmem1/SEG_processing_system7_0_HP2_DDR_LOWOCM off=0x0000000010000000 range=0x0000000010000000
+  /processing_system7_0/Data/SEG_hls_sobel_0_Reg off=0x40000000 range=0x00010000
+ERROR: [IP_Flow 19-3478] Validation failed for parameter 'My M00_A00_ADDR_WIDTH(M00_A00_ADDR_WIDTH)' with current value '29' for BD Cell 'axi_mem_intercon/xbar'. PARAM_VALUE.M01_A00_BASE_ADDR overlaps with address segment PARAM_VALUE.M00_A00_BASE_ADDR
+INFO: [IP_Flow 19-3438] Customization errors found on 'axi_mem_intercon/xbar'. Restoring to previous valid configuration.
+ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+ERROR: [BD 41-1273] Error running post_propagate TCL procedure: ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+ERROR: [Common 17-39] 'validate_bd_design' failed due to earlier errors.
+Automation over-connected gmem1 (mapped it to both HP0 and HP2 → overlap error in the shared interconnect). The validate failed so nothing was saved — the BD on disk is still clean. Let me do it explicitly instead: a dedicated SmartConnect for gmem1 → HP2, single full-DDR segment (matches my two-port design intent, no overlap).
+
+Bash Add dedicated SmartConnect gmem1->HP2, assign single segment, save
+IN
+cat > /c/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/fix_conn2.tcl <<'TCL'
+open_project C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab_1_edge/lab_1_edge.xpr
+open_bd_design [get_files design_1.bd]

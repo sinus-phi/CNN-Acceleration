@@ -1,0 +1,18 @@
+{
+    "kernelContainerValues": [
+        "mini_copy:xo"
+    ],
+    "compile": "false",
+    "debug": "false",
+    "exportScript": "false",
+    "gccHostCompile": "false",
+    "generateEstimateRpt": "false",
+    "keepSolution": "false",
+    "link": "false",
+    "logDir": "C:\/Users\/pjw98\/Documents\/TUM\/SS26\/CNN-PL_SS26\/_x\/logs\/link",
+    "package": "false",
+    "reportDir": "C:\/Users\/pjw98\/Documents\/TUM\/SS26\/CNN-PL_SS26\/_x\/reports\/link",
+    "saveTemps": "false",
+    "verbose": "false",
+    "vplNoIpCache": "false"
+}

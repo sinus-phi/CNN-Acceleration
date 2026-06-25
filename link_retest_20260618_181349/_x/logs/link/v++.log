@@ -1,0 +1,2 @@
+ERROR: [v++ 84-3] Invalid Environment was detected: Environment variable 'XILINX_VIVADO' was expected to be set and it was not set.
+

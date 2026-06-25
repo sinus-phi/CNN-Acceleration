@@ -1,0 +1,35 @@
+INFO-FLOW: Workspace C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/mini_copy/mini_copy/mini_copy/solution opened at Sun Jun 14 21:19:14 +0200 2026
+Execute       send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute       send_msg_by_id INFO @200-435@%s%s 'flow_target=vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_latency=64
+Execute       config_interface -m_axi_latency=64 
+Execute       send_msg_by_id INFO @200-435@%s%s 'flow_target=vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute       config_interface -m_axi_alignment_byte_size=64 
+Execute       send_msg_by_id INFO @200-435@%s%s 'flow_target=vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute       config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd flow_target=vitis configuration: config_interface -default_interface=kernel
+Execute       config_interface -default_interface=kernel 
+Execute       send_msg_by_id INFO @200-435@%s%s 'flow_target=vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_rtl -register_reset_num=3
+Execute       config_rtl -register_reset_num=3 
+Command     open_solution done; 0.143 sec.
+Execute     set_part xck26-sfvc784-2LV-c 
+INFO: [HLS 200-1510] Running: set_part xck26-sfvc784-2LV-c 
+Execute       create_platform xck26-sfvc784-2LV-c -board  
+DBG:HLSDevice: Trying to load device library: C:\AMDDesignTools\2025.2\Vitis\lib\win64.o\xv_hlsvwrap.dll
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: C:\AMDDesignTools\2025.2\Vivado/data/parts/arch.xml
+DBG:HLSDevice: init success
+ERROR: [HLS 200-1023] Part 'xck26-sfvc784-2LV-c' is not installed.
+Command       create_platform done; error code: 1; 1.696 sec.
+INFO-FLOW: Caught error in set_part: command 'create_platform' returned error code
+    while executing
+"create_platform $value -board $board"
+    (procedure "ap_internal_set_part" line 28)
+    invoked from within
+"ap_internal_set_part "
+Command     set_part done; error code: 2; 1.698 sec.
+Command   ap_source done; error code: 1; 1.911 sec.
+Execute   cleanup_all 

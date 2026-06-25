@@ -1,0 +1,52 @@
+---
+MainSourceFile:  'C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/hw/sobel_hls/hls/.autopilot/db/sobel.pp.0.cpp'
+Diagnostics:
+  - DiagnosticName:  xilinx-label-all-loops
+    DiagnosticMessage:
+      Message:         'Added loop label VITIS_LOOP_676_1:  '
+      FilePath:        'C:\AMDDesignTools\2025.2\Vitis\common\technology\autopilot\etc\ap_int_ref.h'
+      FileOffset:      676
+      Replacements:
+        - FilePath:        'C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp'
+          Offset:          373056
+          Length:          0
+          ReplacementText: 'VITIS_LOOP_676_1: '
+    Level:           Remark
+    BuildDirectory:  'C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw'
+  - DiagnosticName:  xilinx-label-all-loops
+    DiagnosticMessage:
+      Message:         'Added loop label VITIS_LOOP_690_1:  '
+      FilePath:        'C:\AMDDesignTools\2025.2\Vitis\common\technology\autopilot\etc\ap_int_ref.h'
+      FileOffset:      690
+      Replacements:
+        - FilePath:        'C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp'
+          Offset:          373527
+          Length:          0
+          ReplacementText: 'VITIS_LOOP_690_1: '
+    Level:           Remark
+    BuildDirectory:  'C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw'
+  - DiagnosticName:  xilinx-label-all-loops
+    DiagnosticMessage:
+      Message:         'Added loop label VITIS_LOOP_704_1:  '
+      FilePath:        'C:\AMDDesignTools\2025.2\Vitis\common\technology\autopilot\etc\ap_int_ref.h'
+      FileOffset:      704
+      Replacements:
+        - FilePath:        'C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp'
+          Offset:          373999
+          Length:          0
+          ReplacementText: 'VITIS_LOOP_704_1: '
+    Level:           Remark
+    BuildDirectory:  'C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw'
+  - DiagnosticName:  xilinx-label-all-loops
+    DiagnosticMessage:
+      Message:         'Added loop label VITIS_LOOP_1251_1:  '
+      FilePath:        'C:\AMDDesignTools\2025.2\Vitis\common\technology\autopilot\etc\ap_fixed_base.h'
+      FileOffset:      1251
+      Replacements:
+        - FilePath:        'C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp'
+          Offset:          717700
+          Length:          0
+          ReplacementText: 'VITIS_LOOP_1251_1: '
+    Level:           Remark
+    BuildDirectory:  'C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw'
+...

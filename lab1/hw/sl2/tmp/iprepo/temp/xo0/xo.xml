@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root VersionMajor="7" VersionMinor="4" SoftwareVersionMajor="2025" SoftwareVersionMinor="2" IpCache="no">
+  <IpCaches/>
+  <Kernels>
+    <Kernel Name="hls_sobel" Dir="hls_sobel" IP="ip_repo/xilinx_com_hls_hls_sobel_1_0" TopIpDir="." ProjectID="1e914fa468d946e3a080ae9f85278de7" Debug="no" Hls="yes" Pdi="no" ShimSoln="no" SwEmu="no" Domain="" Deadlock="no" KernelJson="yes" ContentID="9a83c657c3ea8e647f0d95e5b133635b6d5a3c4d659183a9213a480b">
+      <SupportedFlows>
+        <SupportedFlow>HW_EMU</SupportedFlow>
+        <SupportedFlow>SYSTEM</SupportedFlow>
+      </SupportedFlows>
+    </Kernel>
+  </Kernels>
+</Root>

@@ -1,0 +1,13 @@
+INFO: [SIM 2] *************** CSIM start ***************
+   Compiling ../../../../../util/util.cpp in debug mode
+   Compiling ../../../../../util/ref_sobel.cpp in debug mode
+   Compiling ../../../../src/tb_sobel.cpp in debug mode
+   Compiling ../../../../src/sobel.cpp in debug mode
+   Generating csim.exe
+Input image 128x128
+-------------------------
+Starting Reference Sobel:
+Avg Diff 0.006409, #diff 105
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 16384
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

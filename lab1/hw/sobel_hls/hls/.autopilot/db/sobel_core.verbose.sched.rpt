@@ -1,0 +1,175 @@
+
+
+================================================================
+== Vitis HLS Report for 'sobel_core'
+================================================================
+* Date:           Sun Jun 14 19:58:58 2026
+
+* Version:        2025.2 (Build 6295257 on Nov 14 2025)
+* Project:        sobel_hls
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  6.508 ns|     2.16 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+----------+----------+-----------+-----+----------+---------+
+    |  Latency (cycles)  |  Latency (absolute)  |    Interval    | Pipeline|
+    |   min   |    max   |    min   |    max    | min |    max   |   Type  |
+    +---------+----------+----------+-----------+-----+----------+---------+
+    |      389|  21288973|  3.112 us|  0.170 sec|  389|  21288973|       no|
+    +---------+----------+----------+-----------+-----+----------+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +----------+---------+----------+----------+-----------+-----------+------------+----------+
+        |          |  Latency (cycles)  | Iteration|  Initiation Interval  |    Trip    |          |
+        | Loop Name|   min   |    max   |  Latency |  achieved |   target  |    Count   | Pipelined|
+        +----------+---------+----------+----------+-----------+-----------+------------+----------+
+        |- ROW     |      387|  21288971|  3 ~ 4619|          -|          -|  129 ~ 4609|        no|
+        +----------+---------+----------+----------+-----------+-----------+------------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 2
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 5
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 3 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 5.47>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%ir = alloca i32 1" [src/sobel.cpp:63]   --->   Operation 6 'alloca' 'ir' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] ( I:2.92ns O:2.92ns )   --->   "%H_1 = read i32 @_ssdm_op_Read.ap_fifo.i32P0A, i32 %H"   --->   Operation 7 'read' 'H_1' <Predicate = true> <Delay = 2.92> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 3.63> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 32> <Depth = 3> <FIFO>
+ST_1 : Operation 8 [1/1] ( I:2.92ns O:2.92ns )   --->   "%W_1 = read i32 @_ssdm_op_Read.ap_fifo.i32P0A, i32 %W"   --->   Operation 8 'read' 'W_1' <Predicate = true> <Delay = 2.92> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 3.63> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 32> <Depth = 3> <FIFO>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%empty = trunc i32 %W_1"   --->   Operation 9 'trunc' 'empty' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%tmp = bitselect i1 @_ssdm_op_BitSelect.i1.i32.i32, i32 %W_1, i32 31" [src/sobel.cpp:70]   --->   Operation 10 'bitselect' 'tmp' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%sext_ln63 = sext i32 %W_1" [src/sobel.cpp:63]   --->   Operation 11 'sext' 'sext_ln63' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (2.55ns)   --->   "%add_ln63 = add i33 %sext_ln63, i33 1" [src/sobel.cpp:63]   --->   Operation 12 'add' 'add_ln63' <Predicate = true> <Delay = 2.55> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 2.55> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 13 [1/1] (1.58ns)   --->   "%store_ln63 = store i31 0, i31 %ir" [src/sobel.cpp:63]   --->   Operation 13 'store' 'store_ln63' <Predicate = true> <Delay = 1.58>
+
+State 2 <SV = 1> <Delay = 3.39>
+ST_2 : Operation 14 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %H, void @ap_fifo_str, i32 0, i32 0, void @p_str, i32 0, i32 0, void @p_str, void @p_str, void @p_str, i32 2, i32 2, i32 16, i32 16, void @p_str, void @ScalarProp_str, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 14 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 15 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %W, void @ap_fifo_str, i32 0, i32 0, void @p_str, i32 0, i32 0, void @p_str, void @p_str, void @p_str, i32 2, i32 2, i32 16, i32 16, void @p_str, void @ScalarProp_str, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 15 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 16 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i8 %out_s, void @empty_13, i32 0, i32 0, void @empty_0, i32 0, i32 0, void @empty_0, void @empty_0, void @empty_0, i32 0, i32 0, i32 0, i32 0, void @empty_0, void @empty_0, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 16 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 17 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i14 %gray_s, void @empty_13, i32 0, i32 0, void @empty_0, i32 0, i32 0, void @empty_0, void @empty_0, void @empty_0, i32 0, i32 0, i32 0, i32 0, void @empty_0, void @empty_0, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 17 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 18 [1/1] (2.59ns)   --->   "%icmp_ln75 = icmp_ne  i33 %add_ln63, i33 0" [src/sobel.cpp:75]   --->   Operation 18 'icmp' 'icmp_ln75' <Predicate = true> <Delay = 2.59> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 2.59> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 19 [1/1] (0.80ns)   --->   "%select_ln70 = select i1 %icmp_ln75, i33 %add_ln63, i33 1" [src/sobel.cpp:70]   --->   Operation 19 'select' 'select_ln70' <Predicate = true> <Delay = 0.80> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.80> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_2 : Operation 20 [1/1] (0.00ns)   --->   "%br_ln63 = br void %COL" [src/sobel.cpp:63]   --->   Operation 20 'br' 'br_ln63' <Predicate = true> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 2.55>
+ST_3 : Operation 21 [1/1] (0.00ns)   --->   "%ir_1 = load i31 %ir" [src/sobel.cpp:63]   --->   Operation 21 'load' 'ir_1' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 22 [1/1] (0.00ns)   --->   "%zext_ln63 = zext i31 %ir_1" [src/sobel.cpp:63]   --->   Operation 22 'zext' 'zext_ln63' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 23 [1/1] (2.55ns)   --->   "%icmp_ln63 = icmp_sgt  i32 %zext_ln63, i32 %H_1" [src/sobel.cpp:63]   --->   Operation 23 'icmp' 'icmp_ln63' <Predicate = true> <Delay = 2.55> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 2.55> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 24 [1/1] (2.52ns)   --->   "%ir_2 = add i31 %ir_1, i31 1" [src/sobel.cpp:63]   --->   Operation 24 'add' 'ir_2' <Predicate = true> <Delay = 2.52> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 2.52> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 25 [1/1] (0.00ns)   --->   "%br_ln63 = br i1 %icmp_ln63, void %COL.split, void %for.end64" [src/sobel.cpp:63]   --->   Operation 25 'br' 'br_ln63' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 26 [1/1] (2.55ns)   --->   "%icmp_ln75_1 = icmp_slt  i32 %zext_ln63, i32 %H_1" [src/sobel.cpp:75]   --->   Operation 26 'icmp' 'icmp_ln75_1' <Predicate = (!icmp_ln63)> <Delay = 2.55> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 2.55> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 27 [1/1] (0.00ns)   --->   "%ret_ln115 = ret" [src/sobel.cpp:115]   --->   Operation 27 'ret' 'ret_ln115' <Predicate = (icmp_ln63)> <Delay = 0.00>
+
+State 4 <SV = 3> <Delay = 4.18>
+ST_4 : Operation 28 [1/1] (0.00ns)   --->   "%speclooptripcount_ln64 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 129, i64 4609, i64 2369" [src/sobel.cpp:64]   --->   Operation 28 'speclooptripcount' 'speclooptripcount_ln64' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 29 [1/1] (0.00ns)   --->   "%specloopname_ln63 = specloopname void @_ssdm_op_SpecLoopName, void @empty_15" [src/sobel.cpp:63]   --->   Operation 29 'specloopname' 'specloopname_ln63' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 30 [1/1] (0.00ns)   --->   "%tmp_4 = partselect i30 @_ssdm_op_PartSelect.i30.i31.i32.i32, i31 %ir_1, i32 1, i32 30" [src/sobel.cpp:79]   --->   Operation 30 'partselect' 'tmp_4' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 31 [1/1] (0.00ns)   --->   "%br_ln70 = br i1 %tmp, void %for.body6.preheader, void %for.inc62" [src/sobel.cpp:70]   --->   Operation 31 'br' 'br_ln70' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 32 [2/2] (4.18ns)   --->   "%call_ln79 = call void @sobel_core_Pipeline_COL, i31 %empty, i30 %tmp_4, i31 %ir_1, i33 %select_ln70, i14 %gray_s, i1 %icmp_ln75_1, i8 %out_s" [src/sobel.cpp:79]   --->   Operation 32 'call' 'call_ln79' <Predicate = (!tmp)> <Delay = 4.18> <CoreType = "Generic">   --->   Generic Core
+
+State 5 <SV = 4> <Delay = 1.58>
+ST_5 : Operation 33 [1/2] (0.00ns)   --->   "%call_ln79 = call void @sobel_core_Pipeline_COL, i31 %empty, i30 %tmp_4, i31 %ir_1, i33 %select_ln70, i14 %gray_s, i1 %icmp_ln75_1, i8 %out_s" [src/sobel.cpp:79]   --->   Operation 33 'call' 'call_ln79' <Predicate = (!tmp)> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_5 : Operation 34 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc62"   --->   Operation 34 'br' 'br_ln0' <Predicate = (!tmp)> <Delay = 0.00>
+ST_5 : Operation 35 [1/1] (1.58ns)   --->   "%store_ln63 = store i31 %ir_2, i31 %ir" [src/sobel.cpp:63]   --->   Operation 35 'store' 'store_ln63' <Predicate = true> <Delay = 1.58>
+ST_5 : Operation 36 [1/1] (0.00ns)   --->   "%br_ln63 = br void %COL" [src/sobel.cpp:63]   --->   Operation 36 'br' 'br_ln63' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 8.000ns, clock uncertainty: 2.160ns.
+
+ <State 1>: 5.472ns
+The critical path consists of the following:
+	fifo read operation ('W') on port 'W' [9]  (2.920 ns)
+	'add' operation 33 bit ('add_ln63', src/sobel.cpp:63) [15]  (2.552 ns)
+
+ <State 2>: 3.399ns
+The critical path consists of the following:
+	'icmp' operation 1 bit ('icmp_ln75', src/sobel.cpp:75) [16]  (2.593 ns)
+	'select' operation 33 bit ('select_ln70', src/sobel.cpp:70) [17]  (0.806 ns)
+
+ <State 3>: 2.552ns
+The critical path consists of the following:
+	'load' operation 31 bit ('ir', src/sobel.cpp:63) on local variable 'ir', src/sobel.cpp:63 [21]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln75_1', src/sobel.cpp:75) [29]  (2.552 ns)
+
+ <State 4>: 4.181ns
+The critical path consists of the following:
+	'call' operation ('call_ln79', src/sobel.cpp:79) to 'sobel_core_Pipeline_COL' [33]  (4.181 ns)
+
+ <State 5>: 1.588ns
+The critical path consists of the following:
+	'store' operation ('store_ln63', src/sobel.cpp:63) of variable 'ir', src/sobel.cpp:63 31 bit on local variable 'ir', src/sobel.cpp:63 [36]  (1.588 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

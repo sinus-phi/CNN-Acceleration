@@ -1,0 +1,7 @@
+Running: xsim.dir/hls_sobel/xsimk.exe -simmode gui -testplusarg UVM_VERBOSITY=UVM_NONE -testplusarg UVM_TESTNAME=hls_sobel_test_lib -testplusarg UVM_TIMEOUT=20000000000000 -wdb hls_sobel.wdb -simrunnum 0 -socket 54977
+Design successfully loaded
+Design Loading Memory Usage: 23192 KB (Peak: 23192 KB)
+Design Loading CPU Usage: 93 ms
+Simulation completed
+Simulation Memory Usage: 403276 KB (Peak: 403276 KB)
+Simulation CPU Usage: 13467 ms

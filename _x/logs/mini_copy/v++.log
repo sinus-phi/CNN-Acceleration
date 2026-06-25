@@ -1,0 +1,16 @@
+INFO: [v++ 60-1306] Additional information associated with this v++ compile can be found at:
+	Reports: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/reports/mini_copy
+	Log files: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/logs/mini_copy
+INFO: [v++ 60-1548] Creating build summary session with primary output C:/tmp/cnnpl_minlink_kv260_20260614/build\mini_copy.xo.compile_summary, at 06/14/26 21:19:06
+INFO: [v++ 60-1315] Creating rulecheck session with output 'C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/reports/mini_copy\v++_compile_mini_copy_guidance.html', at 06/14/26 21:19:06
+INFO: [v++ 60-895]   Target platform: C:/AMDDesignTools/2025.2/Vitis/base_platforms/xilinx_kv260_base_202520_1/xilinx_kv260_base_202520_1.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive 'C:/AMDDesignTools/2025.2/Vitis/base_platforms/xilinx_kv260_base_202520_1/hw/hw.xsa'
+INFO: [v++ 60-585] Compiling for hardware target
+INFO: [v++ 60-423]   Target device: xilinx_kv260_base_202520_1
+INFO: [v++ 60-242] Creating kernel: 'mini_copy'
+
+===>The following messages were generated while  performing high-level synthesis for kernel: mini_copy Log file: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/mini_copy/mini_copy/vitis_hls.log :
+ERROR: [v++ 200-1023] Part 'xck26-sfvc784-2LV-c' is not installed.
+ERROR: [v++ 60-300] Failed to build kernel(ip) mini_copy, see log for details: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/mini_copy/mini_copy/vitis_hls.log
+ERROR: [v++ 60-599] Kernel compilation failed to complete
+ERROR: [v++ 60-592] Failed to finish compilation

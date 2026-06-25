@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,top=9mm,bottom=15mm,left=15mm,right=15mm,headheight=14pt,includeheadfoot]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{CNN-PL SS26 - Lab 1 - Jinwoo Park}
+\cfoot{\thepage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\floatsep}{4pt}
+\setlength{\textfloatsep}{5pt}
+\setlength{\intextsep}{4pt}
+\captionsetup{belowskip=0pt,aboveskip=2pt}
+\newcommand{\reportsection}[1]{\vspace{1.10em}\noindent\textbf{#1}\par\vspace{0.45em}}
+
+\begin{document}
+
+\author{Jinwoo Park (03814293)}
+\title{\textbf{Lab 1: Edge Detection using the Sobel Operator}}
+\date{\vspace{-0.4em}\today\vspace{-0.4em}}
+\maketitle
+\vspace{-1.0em}
+
+\reportsection{Implementation Scope}
+The implemented accelerator computes Sobel edge detection on the Pynq-Z2 FPGA. It reads RGB pixels
+from external DDR, converts them to grayscale with the assignment coefficients, applies the two Sobel
+derivatives, and writes one output byte per pixel. Runtime image dimensions are passed through AXI-Lite
+and the HLS line-buffer design is sized for the assignment limit of up to $4096\times4096$ pixels.
+
+The kernel is organized as a three-stage HLS dataflow pipeline:
+\texttt{load\_gray} converts input pixels to grayscale, \texttt{sobel\_core} performs a single-pass
+sliding-window convolution, and \texttt{store\_result} writes the result. Only two image rows are kept
+on chip, so the implementation avoids full-frame buffering. The final block design connects
+\texttt{m\_axi\_gmem0} to PS DDR through HP0 and \texttt{m\_axi\_gmem1} through HP2; the write port
+connection was essential because an unconnected \texttt{gmem1} port made the kernel stall during output
+writes. The final bitstream and HWH were deployed to the board and their SHA256 checksums matched the
+local artifacts.
+
+\reportsection{Numeric Precision and Correctness}
+The grayscale constants are exactly representable on a $1/32$ grid:
+$0.21875=7/32$, $0.71875=23/32$, and $0.0625=2/32$. The kernel therefore uses
+\[
+g_{32}=7R+23G+2B
+\]
+as an integer fixed-point grayscale value and scales back after computing $|G_x|+|G_y|$. This removes
+floating-point hardware while preserving the specified grayscale weights. The PYNQ board checker used
+the same fixed-point model and produced bit-exact output for all measured cases. The Vitis HLS
+C/RTL cosimulation against the supplied floating-point C++ reference reported an average difference of
+0.005981 on the $128\times128$ test, still far below the assignment's suggested limit of about 0.5.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Functional validation of board output against the fixed-point Sobel checker.}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular*}{0.86\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Case & Resolution & Average diff. & Max diff. \\
+\midrule
+PYNQ diagnostic & $32\times32$ & 0.000000 & 0 \\
+Timed benchmark & $128\times128$ & 0.000000 & 0 \\
+Timed benchmark & $256\times256$ & 0.000000 & 0 \\
+Timed benchmark & $512\times512$ & 0.000000 & 0 \\
+Timed benchmark & $1024\times1024$ & 0.000000 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\reportsection{Optimization Strategy}
+The main optimization is streaming the image instead of storing intermediate full images. The load, compute,
+and store stages are connected by FIFOs with depth 64 and enclosed in an HLS \texttt{DATAFLOW} region.
+The inner loops in the load, Sobel, and store stages are pipelined with II=1, so the compute stage can
+consume one pixel per cycle after the line window is filled. The Sobel core uses two BRAM-backed row
+buffers and 3-by-3 window registers; this is enough for zero-padded convolution while keeping BRAM use
+low. Separate AXI master bundles for input and output allow reads and writes to use different PS high
+performance ports.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Final HLS and implementation summary.}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}p{0.25\linewidth}p{0.66\linewidth}@{}}
+\toprule
+Metric & Result \\
+\midrule
+HLS C/RTL latency, $128\times128$ & 17,832 cycles; 0.143 ms at the 125 MHz HLS and implementation clock \\
+Measured board kernel latency, $128\times128$ & 0.156 ms best, 0.160 ms average over 5 repetitions \\
+Implementation clock and timing & 125 MHz / 8.000 ns; setup slack 0.509 ns, hold slack 0.017 ns \\
+Post-route utilization & 4,393 LUTs (8.26\%), 5,047 FFs (4.74\%), 7.5 BRAM tiles (5.36\%), 4 DSPs (1.82\%) \\
+Memory interfaces & Input \texttt{m\_axi\_gmem0} on HP0, output \texttt{m\_axi\_gmem1} on HP2, AXI-Lite control at 0x40000000 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{report_figures/latency_128_comparison.pdf}
+\caption{HLS C/RTL prediction and measured board latency for the $128\times128$ case.}
+\label{fig:hls-board}
+\end{figure}
+
+\reportsection{Board Benchmark Results}
+Table~\ref{tab:runtime} compares the FPGA path with the Cortex-A9 C++ reference on the board. The
+speedup is shown both for the full measured host path and for the kernel-only interval. This distinction
+matters because the actual FPGA computation is much shorter than the Python host-side buffer/MMIO path.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Average runtime and speedup on Pynq-Z2. Hardware uses 5 repetitions; software uses 3 repetitions.}
+\label{tab:runtime}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular*}{0.99\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Resolution & SW avg. [ms] & FPGA total [ms] & Kernel [ms] & Total speedup & Kernel speedup & Max diff. \\
+\midrule
+$128\times128$   & 7.128    & 4.266   & 0.160 & 1.67$\times$ & 44.46$\times$  & 0 \\
+$256\times256$   & 36.181   & 16.147  & 0.558 & 2.24$\times$ & 64.85$\times$  & 0 \\
+$512\times512$   & 234.211  & 59.834  & 2.158 & 3.91$\times$ & 108.52$\times$ & 0 \\
+$1024\times1024$ & 1111.069 & 233.567 & 8.484 & 4.76$\times$ & 130.96$\times$ & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{report_figures/runtime_scaling_speedup.pdf}
+\caption{Runtime scaling and speedup. The stacked bars show that host-side overhead dominates the total FPGA path.}
+\label{fig:runtime}
+\end{figure}
+
+\newpage
+\reportsection{Discussion}
+The accelerator gives a large kernel-only speedup: from $44.46\times$ at $128\times128$ up to
+$130.96\times$ at $1024\times1024$. The full host-path speedup is smaller, from $1.67\times$ to
+$4.76\times$, because the Python/PYNQ control path and buffer handling dominate the end-to-end runtime.
+For the measured sizes, the kernel itself is only about 3.5--3.8\% of the FPGA total time. This also
+explains why the HLS C/RTL estimate is close to the board kernel time in Fig.~\ref{fig:hls-board}, but
+not close to the full host timing.
+
+The fixed-point arithmetic matched the board-side validation checker exactly because the assignment's
+grayscale coefficients are exact fractions with denominator 32. The small nonzero HLS cosimulation
+difference comes from comparing this integer datapath with the supplied floating-point C++ reference.
+The final hardware timing closed at the 125 MHz implementation clock with positive setup and hold slack.
+A remaining optimization target is therefore not the Sobel arithmetic itself, but the host interface:
+reducing Python/MMIO overhead, batching images, or using a lower-overhead C/XRT host path would make
+the measured total speedup better reflect the kernel speedup.
+
+\reportsection{Conclusion}
+The final Sobel accelerator is functionally correct on the tested diagnostic and benchmark images, with
+zero observed pixel difference from the board-side fixed-point checker and sub-0.01 average difference
+in HLS cosimulation against the supplied floating-point reference. The HLS design uses fixed-point
+arithmetic, II=1 pipelined stages, dataflow streams, two BRAM line buffers, and separate DDR master ports
+for input and output. On the board, the FPGA kernel is up to $130.96\times$ faster than the Cortex-A9
+reference, while the end-to-end host path reaches $4.76\times$ because host-side overhead dominates the
+measured total.
+
+\end{document}

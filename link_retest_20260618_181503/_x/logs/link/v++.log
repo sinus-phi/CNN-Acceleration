@@ -1,0 +1,20 @@
+INFO: [v++ 60-1306] Additional information associated with this v++ link can be found at:
+	Reports: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/_x/reports/link
+	Log files: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/_x/logs/link
+INFO: [v++ 60-1548] Creating build summary session with primary output C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503\sobel.xclbin.link_summary, at 06/18/26 18:15:09
+INFO: [v++ 60-1315] Creating rulecheck session with output 'C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/_x/reports/link\v++_link_sobel_guidance.html', at 06/18/26 18:15:09
+INFO: [v++ 60-895]   Target platform: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/platform/pynqz2/pynqz2_platform_2025_2.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive 'C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/platform/pynqz2/hw/pynqz2_platform_2025_2.xsa'
+INFO: [v++ 60-629] Linking for hardware target
+INFO: [v++ 60-423]   Target device: pynqz2_platform_2025_2
+INFO: [v++ 82-31] Launching aie baremetal script for: link
+WARNING: [v++ 82-11894] The baremetal_metadata.cpp file was not created successfully.
+INFO: [v++ 60-1332] Run 'run_link' status: Not started
+INFO: [v++ 60-1443] [18:15:13] Run run_link: Step system_link: Started
+INFO: [v++ 60-1453] Command Line: system_link --xo C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/sobel_hls/hls_sobel.xo -keep --config C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/_x/link/int/syslinkConfig.ini --xpfm C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/platform/pynqz2/pynqz2_platform_2025_2.xpfm --target hw --output_dir C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/_x/link/int --temp_dir C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/_x/link/sys_link
+INFO: [v++ 60-1454] Run Directory: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/link_retest_20260618_181503/_x/link/run_link
+INFO: [v++ 60-1442] [18:15:22] Run run_link: Step system_link: Failed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:09 . Memory (MB): peak = 105.473 ; gain = 0.000
+ERROR: [v++ 60-661] v++ link run 'run_link' failed
+ERROR: [v++ 60-626] Kernel link failed to complete
+ERROR: [v++ 60-703] Failed to finish linking

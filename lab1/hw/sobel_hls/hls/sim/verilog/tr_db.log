@@ -1,0 +1,4 @@
+  CREATE_STREAM @0 {NAME:hls_sobel_subsys_test_sequence_lib T:Transactions SCOPE:uvm_test_top.top_env.hls_sobel_virtual_sqr STREAM:4614}
+  CREATE_STREAM @140000 {NAME:hls_sobel_subsys_test_sequence_lib T:Transactions SCOPE:uvm_test_top.top_env.axi_master_gmem0.vsqr STREAM:4880}
+  CREATE_STREAM @140000 {NAME:hls_sobel_subsys_test_sequence_lib T:Transactions SCOPE:uvm_test_top.top_env.axi_master_gmem1.vsqr STREAM:4889}
+  CREATE_STREAM @140000 {NAME:hls_sobel_subsys_test_sequence_lib T:Transactions SCOPE:uvm_test_top.top_env.axi_lite_control.vsqr STREAM:4898}

@@ -1,0 +1,188 @@
+DEBUG: [SdxLink 83-4806] message level DEBUG
+DEBUG: [SdxLink 83-4806] xpfm file path "C:/AMDDesignTools/2025.2/Vitis/base_platforms/xilinx_kv260_base_202520_1/xilinx_kv260_base_202520_1.xpfm"
+DEBUG: [SdxLink 83-4806] .xo file --xo sobel_hls/hls_sobel.xo
+DEBUG: [SdxLink 83-4806] target option --target hw
+DEBUG: [SdxLink 83-4806] kernel instance --nk hls_sobel:1
+DEBUG: [SdxLink 83-4806] output directory --output_dir kvtest/int
+DEBUG: [SdxLink 83-4806] temp directory --temp_dir kvtest/tmp
+ERROR: [SYSTEM_LINK 82-44] --xpfm file does not exist: "C:/AMDDesignTools/2025.2/Vitis/base_platforms/xilinx_kv260_base_202520_1/xilinx_kv260_base_202520_1.xpfm"
+Usage: system_link [options]:
+
+Generic options:
+  -h [ --help ]                         print this help message
+  --keep                                do not delete temporary files
+  -v [ --verbose ]                      print additional status information
+  --level messaging_level               specify message logging level, one of :
+                                        DEBUG, INFO, WARN, ERROR
+  --config ini_file                     specify one or more configuration files
+                                        consisting of --sp, --sc and --nk 
+                                        connectivity or other options using the
+                                        format option=value, for example the 
+                                        command line option --nk vadd:1:vadd_1 
+                                        is specified in the file as 
+                                        nk=vadd:1:vadd_1. Specify one option 
+                                        per line. Comment lines start with the 
+                                        character #.
+
+System linker options:
+  --xpfm xpfm_file                      specify the path to a platform .xpfm 
+                                        file (required)
+  --xo xo_file                          specify the path to one or more .xo 
+                                        files (one or more --xo options is 
+                                        required)
+  --co o_file                           specify the path to one or more .o 
+                                        files (one or more --co options is 
+                                        required, and the --co option delimiter
+                                        can be omitted - positional arguments 
+                                        are treated as if preceded by --co)
+  --lib lib*.a                          specify the path to one or more lib*.a 
+                                        files (only processed for vss creation,
+                                        not necessary for normal link)
+  --cfgraph cfgraph_file                specify system CF graph file 
+                                        (--cf-system is deprecated but also 
+                                        accepted)
+  --target hw | emu                     specify BD generation for hardware or 
+                                        emulation (defaults to hw if not 
+                                        specified)
+  --clkid number                        specify the clock ID to use (defaults 
+                                        are used if not specified)
+  --clock.defaultFreqHz number          specify a default clock frequency to 
+                                        use in Hz
+  --clock.defaultId number              specify a default clock reference ID to
+                                        use
+  --clock.defaultTolerance number       specify a default clock tolerance to 
+                                        use
+  --clock.freqHz number:inst_1[.pin_1][,inst_n[.pin_n]]*
+                                        specify a clock frequency in Hz and a 
+                                        list of associated compute unit names 
+                                        and optionally their clock pins
+  --clock.id number:inst_1[.pin_1][,inst_n[.pin_n]]*
+                                        specify a clock reference ID and a list
+                                        of associated compute unit names and 
+                                        optionally their clock pins
+  --clock.tolerance number:inst_1[.pin_1][,inst_n[.pin_n]]*
+                                        specify a clock tolerance and a list of
+                                        associated compute unit names and 
+                                        optionally their clock pins
+  --noc.read_bw kernel_instance.port:bandwidth.burst_size
+                                        specify a kernel instance, port and the
+                                        associated noc QoS read characteristics
+                                        (optional, one or more --noc.read_bw 
+                                        options can be specified, bandwidth 
+                                        specified in MB/s)
+  --noc.write_bw kernel_instance.port:bandwidth.burst_size
+                                        specify a kernel instance, port and the
+                                        associated noc QoS write 
+                                        characteristics (optional, one or more 
+                                        --noc.write_bw options can be 
+                                        specified, bandwidth specified in MB/s)
+  --noc.connect kernel_instance.port:memory_port_index
+                                        specify a kernel instance, port and the
+                                        associated noc interface (optional, one
+                                        or more --noc.connect options can be 
+                                        specified
+  --k kernel                            specify a kernel to instantiate. If no 
+                                        --k options are specified, all kernels 
+                                        are instantiated. Use multiple --k 
+                                        options to specify multiple kernels 
+                                        when not instantiating all kernels. The
+                                        --nk option does not imply the --k 
+                                        option for the same kernel and if used,
+                                        --nk is specified in addition to --k.
+  --nk kernel:number:inst1,inst2,instn  specify a kernel, the number of 
+                                        instances and instance names (defaults 
+                                        to 1 and automatic naming if not 
+                                        specified, one or more --nk options can
+                                        be specified)
+  --slr kernel_instance:slrID           specify a kernel instance and the 
+                                        associated SLR ID (optional, one or 
+                                        more --slr options can be specified)
+  --region kernel_instance:region_name  specify a kernel instance and the 
+                                        associated region name (optional, one 
+                                        or more --region options can be 
+                                        specified)
+  --sp kernel_instance.port:tag         specify a kernel instance, port and the
+                                        associated memory space tag (optional, 
+                                        one or more --sp options can be 
+                                        specified)
+  --sc src_instance.port:dst_instance.port
+                                        specify an axis connection between two 
+                                        kernel instances (optional, one or more
+                                        --sc options can be specified)
+  --connect port:port                   specify a connection between interfaces
+                                        or ports (optional, one or more 
+                                        --connect options can be specified)
+  --spalloc.sptag label                 specify an sptag to allocate in 
+                                        association with a new memory resource 
+                                        (optional, one more more 
+                                        --spalloc.sptag options can be 
+                                        specified)
+  --spalloc.num_ports sptag:count       specify the number of ports associated 
+                                        with an allocated memory (optional, may
+                                        only be specified once for any given 
+                                        resource)
+  --spalloc.mem_type sptag:type         specify the memory primitive to use to 
+                                        implement the specify an allocated 
+                                        memory (optional, may only be specified
+                                        once for any given resource)
+  --spalloc.data_width sptag:width      specify the data width of an allocated 
+                                        memory (optional, may only be specified
+                                        once for any given resource)
+  --spalloc.range sptag:range           specify the size of an allocated memory
+                                        (optional, may only be specified once 
+                                        for any given resource)
+  --spalloc.dma resource sptag:DMA sptag
+                                        specify an interface in the platform 
+                                        labeled as being suitable for DMA 
+                                        transfers for use with interacting with
+                                        an allocated memory (optional, may only
+                                        be specified once for any given 
+                                        resource)
+  --spalloc.slr sptag:SLR               specify an SLR to force an allocated 
+                                        memory to reside in (optional, may only
+                                        be specified once for any given 
+                                        resource)
+  --output_dir directory_path           output directory to write the .bd.tcl 
+                                        and sdsl.data (if not specified, write 
+                                        to the current directory)
+  --temp_dir directory_path             working directory used to create 
+                                        interim files (if not specified, write 
+                                        to the current directory)
+  --vss vendor:library:name:version:instances
+                                        VSS VLNV and list of instances it 
+                                        contains delimited by a period
+
+System linker SoC options:
+  --quiet                               reduce message output, including cf2xd
+  --repo repo_path                      specify repository directory
+  --aie_archive aie_archive_file        specify AIE archive file for debugging 
+                                        purposes
+  --cf-db ip_db_file                    specify CF database file
+  --rtl_debug                           internal workaround for RTL testing
+  --apm                                 enable APM insertion
+  --emulation                           enable emulation
+  --multi-clks                          enable multi-clock option
+  --os os_name                          specify target operating system, for 
+                                        example linux
+  --processor processor_name            specify target processor, for example 
+                                        cortex-a9, cortex-a53, cortex-a72
+  --trace                               enable trace insertion
+  --trace-axilite                       enable trace AXI-lite insertion
+  --trace-burst                         enable trace burst insertion
+  --trace-buffer buffer_depth           specify trace buffer depth, must be a 
+                                        power of 2
+  --noc_bw_reserve mbps                 specify a number of megabytes per 
+                                        second to leave unassigned on all noc 
+                                        nodes
+  --disable_noc_automation              Disable all noc automation in link
+  --normalize_default_memory_banks      Treat every auto-assignable bank in HBM
+                                        as if it were 'default'
+  --memory-for-trace memory_name        memory specified for profile/trace, for
+                                        example DDR, LPDDR
+  --dpa_aie_mem_offload                 Enable DPA automation for AIE trace 
+                                        memory offload
+  --memory-for-aie-trace aie_memory_name
+                                        AIE memory specified for profile/trace,
+                                        for example DDR, LPDDR
+
+Options with a single dash '-' are accepted, for example -help

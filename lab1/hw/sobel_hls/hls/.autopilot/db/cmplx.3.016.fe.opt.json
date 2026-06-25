@@ -1,0 +1,80 @@
+{
+  "0": {
+    "basicblocks": 1,
+    "calls": "2 3 4 1",
+    "control_depth": 0,
+    "def_use_depth": 1,
+    "file": "sobel.cpp",
+    "fileloc": 133,
+    "instructions": 31,
+    "memory_accesses": 0,
+    "name": "hls_sobel",
+    "total_instructions": 275
+  },
+  "1": {
+    "basicblocks": 4,
+    "calls": "",
+    "control_depth": 1,
+    "def_use_depth": 3,
+    "file": "sobel.cpp",
+    "fileloc": 0,
+    "instructions": 22,
+    "loads": {
+      "L": 2
+    },
+    "memory_accesses": 3,
+    "name": "_Z9hls_sobeliiPK7pixel_tPh_entry.aft.aft.aft",
+    "total_instructions": 22
+  },
+  "2": {
+    "basicblocks": 1,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 1,
+    "file": "sobel.cpp",
+    "fileloc": 0,
+    "instructions": 5,
+    "memory_accesses": 0,
+    "name": "_Z9hls_sobeliiPK7pixel_tPh_",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 5
+  },
+  "3": {
+    "basicblocks": 4,
+    "calls": "",
+    "control_depth": 1,
+    "def_use_depth": 9,
+    "file": "sobel.cpp",
+    "fileloc": 0,
+    "instructions": 45,
+    "loads": {
+      "L": 1
+    },
+    "memory_accesses": 3,
+    "name": "_Z9hls_sobeliiPK7pixel_tPh_entry.aft",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 45
+  },
+  "4": {
+    "basicblocks": 23,
+    "calls": "",
+    "control_depth": 3,
+    "def_use_depth": 12,
+    "file": "sobel.cpp",
+    "fileloc": 39,
+    "instructions": 172,
+    "loads": {
+      "L": 5
+    },
+    "memory_accesses": 10,
+    "name": "sobel_core",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 172
+  }
+}

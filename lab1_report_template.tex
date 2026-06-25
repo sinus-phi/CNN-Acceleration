@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,top=9mm,bottom=15mm,left=15mm,right=15mm,headheight=14pt,includeheadfoot]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{CMOS SS26 - Exercise 3 - Jinwoo Park}
+\cfoot{\thepage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\floatsep}{4pt}
+\setlength{\textfloatsep}{5pt}
+\setlength{\intextsep}{4pt}
+\captionsetup{belowskip=0pt,aboveskip=2pt}
+\newcommand{\reportsection}[1]{\vspace{1.35em}\noindent\textbf{#1}\par\vspace{0.55em}}
+
+\begin{document}
+
+% ========== Edit your name here
+\author{Jinwoo Park (03814293)}
+\title{\textbf{Exercise 3 : Standard Cell Simulation}}
+\date{\vspace{-0.4em}\today\vspace{-0.4em}}
+\maketitle
+\vspace{-0.8em}
+
+\reportsection{Simulation Scope}
+Two 2-input CMOS NAND cells were simulated at $V_{DD}=0.7$ V with 20 ps input rise/fall times.
+For NAND\_X2 each FinFET used one fin and the output load was 2 fF. NAND\_X4 was obtained by
+doubling the transistor drive strength to two fins and doubling the output load to 4 fF. Delays were
+measured from the start of the input transition to 90\% output swing: $0.1V_{DD}$ for $t_{PHL}$ and
+$0.9V_{DD}$ for $t_{PLH}$. Dynamic energy was integrated over the same delay interval.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Fresh NAND delay and per-arc dynamic metrics. Each $E/P$ entry is energy [fJ] / average dynamic power [mW].}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{0.99\linewidth}{@{\extracolsep{\fill}}ccrrrrrrr@{}}
+\toprule
+Cell & Temp. [$^{\circ}$C] & $t_{PHL}$ [ps] & $t_{PLH,1p}$ [ps] &
+$t_{PLH,2p}$ [ps] & $E/P$ $t_{PHL}$ & $E/P$ $t_{PLH,1p}$ & $E/P$ $t_{PLH,2p}$ &
+$P_{\mathrm{static,max}}$ [nW] \\
+\midrule
+X2 & 25  & 100.58 & 76.51 & 46.07 & 0.013/0.00012 & 0.942/0.01231 & 0.958/0.02080 & 0.489 \\
+X2 & 75  & 105.07 & 80.61 & 47.81 & 0.013/0.00012 & 0.943/0.01170 & 0.958/0.02004 & 0.581 \\
+X2 & 125 & 109.14 & 83.98 & 49.40 & 0.013/0.00012 & 0.944/0.01124 & 0.960/0.01946 & 2.005 \\
+\midrule
+X4 & 25  & 100.58 & 76.51 & 46.07 & 0.025/0.00025 & 1.884/0.02462 & 1.917/0.04160 & 0.977 \\
+X4 & 75  & 105.07 & 80.61 & 47.81 & 0.025/0.00024 & 1.887/0.02340 & 1.917/0.04009 & 1.163 \\
+X4 & 125 & 109.14 & 83.98 & 49.40 & 0.025/0.00023 & 1.889/0.02249 & 1.920/0.03892 & 4.009 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{ex3_out_hardcoded/plots/ex3_fresh_delay_vs_temperature.pdf}
+\caption{Fresh delay versus temperature}
+\label{fig:fresh-delay}
+\end{figure}
+
+The falling delay is the slowest arc because the NAND pull-down path has two series nMOS devices.
+Delay increases with temperature due to reduced carrier mobility. NAND\_X4 has nearly the same delay
+as NAND\_X2 because drive strength and load capacitance were both doubled, so the filled square X4
+markers overlap the open circle X2 markers in Fig.~\ref{fig:fresh-delay}.
+
+\reportsection{Power and Hot-Circuit Discussion}
+\begin{table}[H]
+\centering
+\small
+\caption{Fresh static power for all input combinations}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular*}{0.82\linewidth}{@{\extracolsep{\fill}}ccrrrr@{}}
+\toprule
+Cell & Temp. [$^{\circ}$C] & $P_{00}$ [nW] & $P_{01}$ [nW] & $P_{10}$ [nW] & $P_{11}$ [nW] \\
+\midrule
+X2 & 25  & 0.0071 & 0.0120 & 0.4886 & 0.0259 \\
+X2 & 75  & 0.0283 & 0.0649 & 0.5814 & 0.2998 \\
+X2 & 125 & 0.1395 & 0.3416 & 0.7506 & 2.0045 \\
+\midrule
+X4 & 25  & 0.0143 & 0.0223 & 0.9773 & 0.0518 \\
+X4 & 75  & 0.0567 & 0.1299 & 1.1629 & 0.5995 \\
+X4 & 125 & 0.2790 & 0.6833 & 1.5013 & 4.0091 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{ex3_out_hardcoded/plots/ex3_static_power_vs_temperature.pdf}
+\caption{Fresh static power versus temperature}
+\label{fig:static}
+\end{figure}
+
+Static power rises strongly at $125^{\circ}$C and depends on the input state because the internal
+node bias and off-device stack are different for each input combination. A hot circuit should therefore
+be operated with timing derating or a lower clock frequency, reduced switching activity, and thermal
+management. Raising $V_{DD}$ should be used carefully because it improves delay but increases power
+and reliability stress.
+
+\reportsection{Ten-Year Aging of NAND\_X2}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{ex3_out_hardcoded/plots/ex3_aging_delay_change.pdf}
+\caption{Delay degradation after 10-year aging}
+\label{fig:aging}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Fresh and aged NAND\_X2 delay and power metrics. Each $E/P$ entry is energy [fJ] / average dynamic power [mW]. Static power columns are in nW.}
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular*}{0.99\linewidth}{@{\extracolsep{\fill}}ccrrrrrrrrrr@{}}
+\toprule
+Temp. [$^{\circ}$C] & Case & $t_{PHL}$ [ps] & $t_{PLH,1p}$ [ps] & $t_{PLH,2p}$ [ps] &
+$E/P$ $t_{PHL}$ & $E/P$ $t_{PLH,1p}$ & $E/P$ $t_{PLH,2p}$ &
+$P_{00}$ & $P_{01}$ & $P_{10}$ & $P_{11}$ \\
+\midrule
+25  & Fresh  & 100.58 & 76.51 & 46.07 & 0.013/0.00012 & 0.942/0.01231 & 0.958/0.02080 & 0.007 & 0.012 & 0.489 & 0.026 \\
+25  & 10 yr  & 102.55 & 78.07 & 46.95 & 0.012/0.00012 & 0.941/0.01205 & 0.958/0.02043 & 0.007 & 0.009 & 0.489 & 0.018 \\
+\midrule
+125 & Fresh  & 109.14 & 83.98 & 49.40 & 0.013/0.00012 & 0.944/0.01124 & 0.960/0.01946 & 0.140 & 0.342 & 0.751 & 2.005 \\
+125 & 10 yr  & 117.75 & 90.81 & 53.00 & 0.012/0.00010 & 0.942/0.01037 & 0.957/0.01806 & 0.057 & 0.148 & 0.674 & 0.757 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+After 10 years, all main delay arcs become slower. The worst-delay degradation is 1.97\% at
+$25^{\circ}$C and 7.89\% at $125^{\circ}$C. The aged static leakage can decrease in some states
+because threshold-voltage shift reduces off-state leakage, even while the drive current and delay
+degrade.
+
+\reportsection{Guardband Against Aging}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{ex3_out_hardcoded/plots/ex3_guardband_delay_vs_vdd.pdf}
+\caption{Aged NAND\_X2 delay recovery by supply voltage}
+\label{fig:guardband}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Timing and voltage guardband at $125^{\circ}$C}
+\begin{tabular*}{0.74\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Fresh NAND\_X2 worst delay at 0.70 V & 109.14 ps \\
+10 yr aged NAND\_X2 worst delay at 0.70 V & 117.75 ps \\
+Timing guardband & 8.61 ps \\
+Timing guardband ratio & 7.89\% \\
+Minimum restoring $V_{DD}$ & 0.77 V \\
+Voltage guardband & 0.07 V \\
+$E_{\max}$ at 0.70 V aged condition & 0.957 fJ \\
+$E_{\max}$ at 0.77 V restoring condition & 1.162 fJ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The timing guardband is the difference between the aged and fresh worst delays at $125^{\circ}$C.
+The voltage guardband was found by sweeping aged NAND\_X2 at $125^{\circ}$C until the worst delay
+became lower than the fresh 0.70 V reference. This occurs first at 0.77 V, so the required voltage
+guardband is 0.07 V.
+
+\end{document}

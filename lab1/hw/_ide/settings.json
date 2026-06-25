@@ -1,0 +1,9 @@
+{
+    "clangd.fallbackFlags": [
+        "-IC:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\src",
+        "-IC:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\util",
+        "-IC:\\AMDDesignTools\\2025.2\\Vitis\\include",
+        "-IC:\\AMDDesignTools\\2025.2\\Vitis\\include\\etc",
+        "-IC:\\AMDDesignTools\\2025.2\\Vitis\\win64\\tools\\auto_cc\\include"
+    ]
+}

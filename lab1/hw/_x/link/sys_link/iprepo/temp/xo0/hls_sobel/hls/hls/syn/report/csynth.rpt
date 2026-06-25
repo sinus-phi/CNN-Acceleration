@@ -1,0 +1,252 @@
+
+
+================================================================
+== Synthesis Summary Report of 'hls_sobel'
+================================================================
++ General Information: 
+    * Date:           Sun Jun 14 19:59:04 2026
+    * Version:        2025.2 (Build 6295257 on Nov 14 2025)
+    * Project:        sobel_hls
+    * Solution:       hls (Vitis Kernel Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
+* Performance & Resource Estimates: 
++---------------------------------+--------+---------------+----------+----------+----------+----------+----------+-----------+-------+---------+---------+-----------+-----------+-----+
+|             Modules             |  Issue |               | Iteration|          |   Trip   |          |        Latency       |       |         |         |           |           |     |
+|             & Loops             |  Type  | Violation Type|  Latency | Interval |   Count  | Pipelined| (cycles) |    (ns)   | Slack |  BRAM   |   DSP   |     FF    |    LUT    | URAM|
++---------------------------------+--------+---------------+----------+----------+----------+----------+----------+-----------+-------+---------+---------+-----------+-----------+-----+
+|+ hls_sobel*                     |  Timing|              -|         -|  21288974|         -|  dataflow|  21289046|  1.703e+08|  -1.05|  16 (5%)|   4 (1%)|  4000 (3%)|  4836 (9%)|    -|
+| + Block_entry_proc              |       -|              -|         -|         2|         -|        no|         2|     16.000|   0.09|        -|   3 (1%)|  203 (~0%)|  116 (~0%)|    -|
+| + entry_proc                    |       -|              -|         -|         0|         -|        no|         0|      0.000|   2.92|        -|        -|    3 (~0%)|   29 (~0%)|    -|
+| + load_gray                     |  Timing|              -|         -|  16777293|         -|        no|  16777293|  1.342e+08|  -1.05|        -|  1 (~0%)|  365 (~0%)|  319 (~0%)|    -|
+|  o LOAD                         |       -|              -|        76|         1|  16777216|       yes|  16777290|  1.342e+08|   5.84|        -|        -|          -|          -|    -|
+| + sobel_core                    |  Timing|              -|         -|  21288973|         -|        no|  21288973|  1.703e+08|  -0.67|  14 (5%)|        -|  883 (~0%)|  1148 (2%)|    -|
+|  o ROW                          |       -|              -|      4619|         -|      4609|        no|  21288971|  1.703e+08|   5.84|        -|        -|          -|          -|    -|
+|   + sobel_core_Pipeline_COL     |  Timing|              -|         -|         -|         -|       yes|      4616|  3.693e+04|  -0.67|  14 (5%)|        -|  653 (~0%)|   848 (1%)|    -|
+|    o COL                        |       -|              -|         7|         1|      4609|       yes|      4614|  3.691e+04|   5.84|        -|        -|          -|          -|    -|
+| + store_result                  |       -|              -|         -|  16777291|         -|        no|  16777291|  1.342e+08|   0.00|        -|        -|  277 (~0%)|   755 (1%)|    -|
+|  + store_result_Pipeline_STORE  |       -|              -|         -|         -|         -|       yes|  16777219|  1.342e+08|   0.00|        -|        -|   44 (~0%)|  139 (~0%)|    -|
+|   o STORE                       |       -|              -|         3|         1|  16777216|       yes|  16777217|  1.342e+08|   5.84|        -|        -|          -|          -|    -|
++---------------------------------+--------+---------------+----------+----------+----------+----------+----------+-----------+-------+---------+---------+-----------+-----------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | READ_ONLY  | 32 -> 32   | 64            | 64      | slave  | 0        | 512       | 16           | 16           | 16          | 16          | BRAM=2            |
+| m_axi_gmem1 | WRITE_ONLY | 8 -> 8     | 64            | 64      | slave  | 0        | 512       | 16           | 16           | 16          | 16          |                   |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+-----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| Interface     | Register  | Offset | Width | Access | Description                      | Bit Fields                                                                         |
++---------------+-----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| s_axi_control | CTRL      | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 4=AP_CONTINUE 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER      | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                                           |
+| s_axi_control | IP_IER    | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                                      |
+| s_axi_control | IP_ISR    | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                                      |
+| s_axi_control | W         | 0x10   | 32    | W      | Data signal of W                 |                                                                                    |
+| s_axi_control | H         | 0x18   | 32    | W      | Data signal of H                 |                                                                                    |
+| s_axi_control | img_in_1  | 0x20   | 32    | W      | Data signal of img_in            |                                                                                    |
+| s_axi_control | img_in_2  | 0x24   | 32    | W      | Data signal of img_in            |                                                                                    |
+| s_axi_control | img_out_1 | 0x2c   | 32    | W      | Data signal of img_out           |                                                                                    |
+| s_axi_control | img_out_2 | 0x30   | 32    | W      | Data signal of img_out           |                                                                                    |
++---------------+-----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+---------------+-----------+
+| Interface | Type          | Ports     |
++-----------+---------------+-----------+
+| ap_clk    | clock         | ap_clk    |
+| ap_rst_n  | reset         | ap_rst_n  |
+| interrupt | interrupt     | interrupt |
+| ap_ctrl   | ap_ctrl_chain |           |
++-----------+---------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+----------------+
+| Argument | Direction | Datatype       |
++----------+-----------+----------------+
+| W        | in        | int const      |
+| H        | in        | int const      |
+| img_in   | in        |  const *       |
+| img_out  | out       | unsigned char* |
++----------+-----------+----------------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+-------------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                             |
++----------+---------------+-----------+----------+-------------------------------------+
+| W        | s_axi_control | register  |          | name=W offset=0x10 range=32         |
+| H        | s_axi_control | register  |          | name=H offset=0x18 range=32         |
+| img_in   | m_axi_gmem0   | interface |          | channel=0                           |
+| img_in   | s_axi_control | register  | offset   | name=img_in_1 offset=0x20 range=32  |
+| img_in   | s_axi_control | register  | offset   | name=img_in_2 offset=0x24 range=32  |
+| img_out  | m_axi_gmem1   | interface |          | channel=0                           |
+| img_out  | s_axi_control | register  | offset   | name=img_out_1 offset=0x2c range=32 |
+| img_out  | s_axi_control | register  | offset   | name=img_out_2 offset=0x30 range=32 |
++----------+---------------+-----------+----------+-------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+-------+---------------------+
+| HW Interface | Direction | Length   | Width | Loop  | Loop Location       |
++--------------+-----------+----------+-------+-------+---------------------+
+| m_axi_gmem0  | read      | variable | 32    | LOAD  | src/sobel.cpp:27:2  |
+| m_axi_gmem1  | write     | variable | 8     | STORE | src/sobel.cpp:125:2 |
++--------------+-----------+----------+-------+-------+---------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+----------------------+-----------+--------------+----------+-------+---------------------+------------+------------------------------------------------+
+| HW Interface | Variable | Access Location      | Direction | Burst Status | Length   | Loop  | Loop Location       | Resolution | Problem                                        |
++--------------+----------+----------------------+-----------+--------------+----------+-------+---------------------+------------+------------------------------------------------+
+| m_axi_gmem0  | img_in   | src/sobel.cpp:30:16  | read      | Widen Fail   |          | LOAD  | src/sobel.cpp:27:2  | 214-234    | Sequential access length is not divisible by 2 |
+| m_axi_gmem0  | img_in   | src/sobel.cpp:30:16  | read      | Inferred     | variable | LOAD  | src/sobel.cpp:27:2  |            |                                                |
+| m_axi_gmem1  | img_out  | src/sobel.cpp:128:14 | write     | Widen Fail   |          | STORE | src/sobel.cpp:125:2 | 214-234    | Sequential access length is not divisible by 2 |
+| m_axi_gmem1  | img_out  | src/sobel.cpp:128:14 | write     | Inferred     | variable | STORE | src/sobel.cpp:125:2 |            |                                                |
++--------------+----------+----------------------+-----------+--------------+----------+-------+---------------------+------------+------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++--------------------------------------+-----+--------+---------------+--------+-----------+---------+
+| Name                                 | DSP | Pragma | Variable      | Op     | Impl      | Latency |
++--------------------------------------+-----+--------+---------------+--------+-----------+---------+
+| + hls_sobel                          | 4   |        |               |        |           |         |
+|  + Block_entry_proc                  | 3   |        |               |        |           |         |
+|    mul_32s_32s_32_3_1_U3             | 3   |        | mul_ln154     | mul    | auto      | 2       |
+|  + load_gray                         | 1   |        |               |        |           |         |
+|    icmp_ln27_fu_159_p2               |     |        | icmp_ln27     | setgt  | auto      | 0       |
+|    empty_fu_164_p3                   |     |        | empty         | select | auto_sel  | 0       |
+|    icmp_ln27_1_fu_178_p2             |     |        | icmp_ln27_1   | setlt  | auto      | 0       |
+|    add_ln27_fu_183_p2                |     |        | add_ln27      | add    | fabric    | 0       |
+|    sub_ln32_fu_252_p2                |     |        | sub_ln32      | sub    | fabric    | 0       |
+|    mac_muladd_8ns_5ns_12ns_13_4_1_U9 | 1   |        | mul_ln32      | mul    | dsp_slice | 3       |
+|    add_ln32_fu_273_p2                |     |        | add_ln32      | add    | fabric    | 0       |
+|    mac_muladd_8ns_5ns_12ns_13_4_1_U9 | 1   |        | g             | add    | dsp_slice | 3       |
+|  + sobel_core                        | 0   |        |               |        |           |         |
+|    add_ln63_fu_107_p2                |     |        | add_ln63      | add    | fabric    | 0       |
+|    icmp_ln75_fu_118_p2               |     |        | icmp_ln75     | setne  | auto      | 0       |
+|    select_ln70_fu_123_p3             |     |        | select_ln70   | select | auto_sel  | 0       |
+|    icmp_ln63_fu_137_p2               |     |        | icmp_ln63     | setgt  | auto      | 0       |
+|    ir_2_fu_142_p2                    |     |        | ir_2          | add    | fabric    | 0       |
+|    icmp_ln75_1_fu_148_p2             |     |        | icmp_ln75_1   | setlt  | auto      | 0       |
+|   + sobel_core_Pipeline_COL          | 0   |        |               |        |           |         |
+|     icmp_ln79_fu_242_p2              |     |        | icmp_ln79     | setne  | auto      | 0       |
+|     icmp_ln96_fu_248_p2              |     |        | icmp_ln96     | setne  | auto      | 0       |
+|     icmp_ln75_fu_296_p2              |     |        | icmp_ln75     | seteq  | auto      | 0       |
+|     add_ln70_fu_302_p2               |     |        | add_ln70      | add    | fabric    | 0       |
+|     icmp_ln75_2_fu_314_p2            |     |        | icmp_ln75_2   | setlt  | auto      | 0       |
+|     and_ln75_fu_320_p2               |     |        | and_ln75      | and    | auto      | 0       |
+|     select_ln83_fu_346_p3            |     |        | select_ln83   | select | auto_sel  | 0       |
+|     select_ln83_1_fu_353_p3          |     |        | select_ln83_1 | select | auto_sel  | 0       |
+|     up1_1_fu_361_p3                  |     |        | up1_1         | select | auto_sel  | 0       |
+|     up2_1_fu_369_p3                  |     |        | up2_1         | select | auto_sel  | 0       |
+|     icmp_ln96_1_fu_326_p2            |     |        | icmp_ln96_1   | setne  | auto      | 0       |
+|     and_ln96_fu_332_p2               |     |        | and_ln96      | and    | auto      | 0       |
+|     sub_ln103_fu_494_p2              |     |        | sub_ln103     | sub    | fabric    | 0       |
+|     add_ln103_fu_429_p2              |     |        | add_ln103     | add    | fabric    | 0       |
+|     add_ln103_1_fu_570_p2            |     |        | add_ln103_1   | add    | fabric    | 0       |
+|     gx_fu_576_p2                     |     |        | gx            | add    | fabric    | 0       |
+|     add_ln105_fu_396_p2              |     |        | add_ln105     | add    | fabric    | 0       |
+|     agx_fu_594_p2                    |     |        | agx           | sub    | fabric    | 0       |
+|     agx_1_fu_600_p3                  |     |        | agx_1         | select | auto_sel  | 0       |
+|     agy_fu_615_p2                    |     |        | agy           | sub    | fabric    | 0       |
+|     agy_1_fu_620_p3                  |     |        | agy_1         | select | auto_sel  | 0       |
+|     add_ln110_fu_627_p2              |     |        | add_ln110     | add    | fabric    | 0       |
+|  + store_result                      | 0   |        |               |        |           |         |
+|    icmp_ln125_fu_89_p2               |     |        | icmp_ln125    | setgt  | auto      | 0       |
+|    empty_fu_94_p3                    |     |        | empty         | select | auto_sel  | 0       |
+|   + store_result_Pipeline_STORE      | 0   |        |               |        |           |         |
+|     icmp_ln125_fu_102_p2             |     |        | icmp_ln125    | setlt  | auto      | 0       |
+|     add_ln125_fu_114_p2              |     |        | add_ln125     | add    | fabric    | 0       |
++--------------------------------------+-----+--------+---------------+--------+-----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-----------------------------+--------------+-------------+------+------+--------+--------------------+------+---------+------------------+
+| Name                        | Usage        | Type        | BRAM | URAM | Pragma | Variable           | Impl | Latency | Bitwidth, Depth, |
+|                             |              |             |      |      |        |                    |      |         | Banks            |
++-----------------------------+--------------+-------------+------+------+--------+--------------------+------+---------+------------------+
+| + hls_sobel                 |              |             | 16   | 0    |        |                    |      |         |                  |
+|   control_s_axi_U           | interface    | s_axilite   |      |      |        |                    |      |         |                  |
+|   gmem0_m_axi_U             | interface    | m_axi       | 2    |      |        |                    |      |         |                  |
+|   gmem1_m_axi_U             | interface    | m_axi       |      |      |        |                    |      |         |                  |
+|   img_out_c_U               | fifo channel | scalar prop |      |      |        | img_out_c          | srl  | 0       | 64, 5, 1         |
+|   W_c_U                     | fifo channel | scalar prop |      |      |        | W_c                | srl  | 0       | 32, 3, 1         |
+|   H_c_U                     | fifo channel | scalar prop |      |      |        | H_c                | srl  | 0       | 32, 3, 1         |
+|   mul_loc_c1_channel_U      | fifo channel | task level  |      |      |        | mul_loc_c1_channel | srl  | 0       | 32, 2, 1         |
+|   gray_s_U                  | fifo channel | stream      |      |      |        | gray_s             | srl  | 0       | 14, 64, 1        |
+|   mul_loc_c_U               | fifo channel | scalar prop |      |      |        | mul_loc_c          | srl  | 0       | 32, 3, 1         |
+|   out_s_U                   | fifo channel | stream      |      |      |        | out_s              | srl  | 0       | 8, 64, 1         |
+|  + sobel_core               |              |             | 14   | 0    |        |                    |      |         |                  |
+|   + sobel_core_Pipeline_COL |              |             | 14   | 0    |        |                    |      |         |                  |
+|     row_m2_U                | ram_2p array |             | 7    |      | yes    | row_m2             | bram | 1       | 14, 4608, 1      |
+|     row_m1_U                | ram_2p array |             | 7    |      | yes    | row_m1             | bram | 1       | 14, 4608, 1      |
++-----------------------------+--------------+-------------+------+------+--------+--------------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++--------------+---------+----------------------------------------------------------------+---------------------------+
+| Type         | Options | Location                                                       | Inferred From             |
++--------------+---------+----------------------------------------------------------------+---------------------------+
+| LOOP_FLATTEN | off     | loop ROW (src/sobel.cpp:63:2) in sobel_core (src/sobel.cpp:63) | pipeline src/sobel.cpp:71 |
++--------------+---------+----------------------------------------------------------------+---------------------------+
+
+* Valid Pragma Syntax
++----------------+-------------------------------------------------------------------+-------------------------------------+
+| Type           | Options                                                           | Location                            |
++----------------+-------------------------------------------------------------------+-------------------------------------+
+| PIPELINE       | ii=1                                                              | in load_gray (src/sobel.cpp:28)     |
+| LOOP_TRIPCOUNT | min=16384 max=16777216                                            | in load_gray (src/sobel.cpp:29)     |
+| BIND_STORAGE   | variable=row_m1 type=ram_2p impl=bram                             | in sobel_core (src/sobel.cpp:48)    |
+| BIND_STORAGE   | variable=row_m2 type=ram_2p impl=bram                             | in sobel_core (src/sobel.cpp:49)    |
+| LOOP_TRIPCOUNT | min=129 max=4609                                                  | in sobel_core (src/sobel.cpp:64)    |
+| PIPELINE       | ii=1                                                              | in sobel_core (src/sobel.cpp:71)    |
+| LOOP_TRIPCOUNT | min=129 max=4609                                                  | in sobel_core (src/sobel.cpp:72)    |
+| PIPELINE       | ii=1                                                              | in store_result (src/sobel.cpp:126) |
+| LOOP_TRIPCOUNT | min=16384 max=16777216                                            | in store_result (src/sobel.cpp:127) |
+| INTERFACE      | mode=m_axi port=img_in bundle=gmem0 depth=(128*128) offset=slave  | in hls_sobel (src/sobel.cpp:146)    |
+| INTERFACE      | mode=m_axi port=img_out bundle=gmem1 depth=(128*128) offset=slave | in hls_sobel (src/sobel.cpp:147)    |
+| INTERFACE      | mode=s_axilite port=img_in                                        | in hls_sobel (src/sobel.cpp:148)    |
+| INTERFACE      | mode=s_axilite port=img_out                                       | in hls_sobel (src/sobel.cpp:149)    |
+| INTERFACE      | mode=s_axilite port=W                                             | in hls_sobel (src/sobel.cpp:150)    |
+| INTERFACE      | mode=s_axilite port=H                                             | in hls_sobel (src/sobel.cpp:151)    |
+| INTERFACE      | mode=s_axilite port=return                                        | in hls_sobel (src/sobel.cpp:152)    |
+| DATAFLOW       |                                                                   | in hls_sobel (src/sobel.cpp:156)    |
+| STREAM         | variable=gray_s depth=64                                          | in hls_sobel (src/sobel.cpp:158)    |
+| STREAM         | variable=out_s depth=64                                           | in hls_sobel (src/sobel.cpp:160)    |
++----------------+-------------------------------------------------------------------+-------------------------------------+
+
+

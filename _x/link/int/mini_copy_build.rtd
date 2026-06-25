@@ -1,0 +1,114 @@
+{
+    "schema_version": {
+        "major": "1",
+        "minor": "0",
+        "patch": "0"
+    },
+    "build_metadata": {
+        "dsa": {
+            "vendor": "tum-caps",
+            "board_id": "pynq-z2",
+            "name": "pynqz2_platform",
+            "version_major": "2025",
+            "version_minor": "2",
+            "description": "",
+            "generated_by": {
+                "name": "Vivado",
+                "version": "2025.2",
+                "cl": "6299465",
+                "time_stamp": "Fri May 15 14:13:27 2026"
+            },
+            "board": {
+                "name": "tul.com.tw:pynq-z2:1.0",
+                "vendor": "tul.com.tw",
+                "part": "xc7z020clg400-1",
+                "board_part": "tul.com.tw:pynq-z2:part0:1.0"
+            },
+            "feature_roms": [
+                {
+                    "time_epoch": "0"
+                }
+            ]
+        },
+        "xclbin": {
+            "generated_by": {
+                "name": "v++",
+                "version": "2025.2",
+                "cl": "6295257",
+                "time_stamp": "2025-11-13-08:29:27",
+                "options": "C:\/AMDDesignTools\/2025.2\/Vitis\/bin\/unwrapped\/win64.o\/v++.exe --clock.default_freqhz 125000000 --config C:\\tmp\\cnnpl_minlink_20260614\\link.cfg --connectivity.nk mini_copy:1 --connectivity.sp mini_copy_1.m_axi_gmem:HP0 --input_files C:\\tmp\\cnnpl_minlink_20260614\\build\\mini_copy.xo --link --optimize 0 --output C:\\tmp\\cnnpl_minlink_20260614\\mini_copy.xclbin --platform C:\/Users\/pjw98\/Documents\/TUM\/SS26\/CNN-PL_SS26\/lab1\/hw\/platform\/pynqz2\/pynqz2_platform_2025_2.xpfm --report_level 0 --save-temps --target hw "
+            },
+            "user_regions": [
+                {
+                    "name": "OCL_REGION_0",
+                    "type": "clc_region",
+                    "instance_path": "",
+                    "base_address": "",
+                    "kernels": [
+                        {
+                            "name": "mini_copy",
+                            "ports": [
+                                {
+                                    "name": "M_AXI_GMEM",
+                                    "mode": "master",
+                                    "range": "0xFFFFFFFF",
+                                    "data_width": "32",
+                                    "port_type": "addressable",
+                                    "base": "0x0"
+                                },
+                                {
+                                    "name": "S_AXI_CONTROL",
+                                    "mode": "slave",
+                                    "range": "0x30",
+                                    "data_width": "32",
+                                    "port_type": "addressable",
+                                    "base": "0x0"
+                                }
+                            ],
+                            "arguments": [
+                                {
+                                    "name": "n",
+                                    "address_qualifier": "0",
+                                    "id": "0",
+                                    "port": "S_AXI_CONTROL",
+                                    "size": "0x4",
+                                    "offset": "0x10",
+                                    "host_offset": "0x0",
+                                    "host_size": "0x4",
+                                    "type": "unsigned int"
+                                },
+                                {
+                                    "name": "in",
+                                    "address_qualifier": "1",
+                                    "id": "1",
+                                    "port": "M_AXI_GMEM",
+                                    "size": "0x8",
+                                    "offset": "0x18",
+                                    "host_offset": "0x0",
+                                    "host_size": "0x8",
+                                    "type": "void*"
+                                },
+                                {
+                                    "name": "out",
+                                    "address_qualifier": "1",
+                                    "id": "2",
+                                    "port": "M_AXI_GMEM",
+                                    "size": "0x8",
+                                    "offset": "0x24",
+                                    "host_offset": "0x0",
+                                    "host_size": "0x8",
+                                    "type": "void*"
+                                }
+                            ],
+                            "instances": [
+                                {
+                                    "name": "mini_copy_1"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

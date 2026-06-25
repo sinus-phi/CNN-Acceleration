@@ -1,0 +1,20 @@
+C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp:4367:5: remark: Added loop label VITIS_LOOP_676_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high+1; ++i) {
+    ^
+    VITIS_LOOP_676_1: 
+C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp:4367:5: note: FIX-IT applied suggested code changes
+C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp:4381:5: remark: Added loop label VITIS_LOOP_690_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high+1; ++i) {
+    ^
+    VITIS_LOOP_690_1: 
+C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp:4381:5: note: FIX-IT applied suggested code changes
+C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp:4395:5: remark: Added loop label VITIS_LOOP_704_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high+1; ++i) {
+    ^
+    VITIS_LOOP_704_1: 
+C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp:4395:5: note: FIX-IT applied suggested code changes
+C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp:7886:7: remark: Added loop label VITIS_LOOP_1251_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^
+      VITIS_LOOP_1251_1: 
+C:\Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls\.autopilot\db\sobel.pp.0.cpp:7886:7: note: FIX-IT applied suggested code changes

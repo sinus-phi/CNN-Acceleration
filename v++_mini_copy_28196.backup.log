@@ -1,0 +1,24 @@
+INFO: [v++ 60-1306] Additional information associated with this v++ compile can be found at:
+	Reports: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/reports/mini_copy
+	Log files: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/logs/mini_copy
+INFO: [v++ 60-1548] Creating build summary session with primary output C:/tmp/cnnpl_minlink_20260614/build\mini_copy.xo.compile_summary, at 06/14/26 21:16:33
+INFO: [v++ 60-1315] Creating rulecheck session with output 'C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/reports/mini_copy\v++_compile_mini_copy_guidance.html', at 06/14/26 21:16:33
+INFO: [v++ 60-895]   Target platform: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/hw/platform/pynqz2/pynqz2_platform_2025_2.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive 'C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/hw/platform/pynqz2/hw/pynqz2_platform_2025_2.xsa'
+INFO: [v++ 60-585] Compiling for hardware target
+INFO: [v++ 60-423]   Target device: pynqz2_platform_2025_2
+INFO: [v++ 60-242] Creating kernel: 'mini_copy'
+
+===>The following messages were generated while  performing high-level synthesis for kernel: mini_copy Log file: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/mini_copy/mini_copy/vitis_hls.log :
+INFO: [v++ 204-61] Pipelining loop 'VITIS_LOOP_8_1'.
+INFO: [v++ 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 142, loop 'VITIS_LOOP_8_1'
+INFO: [v++ 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [v++ 200-789] **** Estimated Fmax: 174.58 MHz
+INFO: [v++ 60-594] Finished kernel compilation
+INFO: [v++ 60-244] Generating system estimate report...
+INFO: [v++ 60-1092] Generated system estimate report: C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/reports/mini_copy/system_estimate_mini_copy.xtxt
+INFO: [v++ 60-586] Created C:\tmp\cnnpl_minlink_20260614\build\mini_copy.xo
+INFO: [v++ 60-2343] Use the Vitis Unified IDE to visualize and navigate the reports. Run the following command. 
+    vitis -a/ --analyze C:/tmp/cnnpl_minlink_20260614/build\mini_copy.xo.compile_summary 
+INFO: [v++ 60-791] Total elapsed time: 0h 1m 4s
+INFO: [v++ 60-1653] Closing dispatch client.

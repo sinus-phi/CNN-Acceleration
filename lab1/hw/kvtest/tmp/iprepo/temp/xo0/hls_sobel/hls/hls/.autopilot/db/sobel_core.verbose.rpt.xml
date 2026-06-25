@@ -1,0 +1,155 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'sobel_core'" level="0">
+<item name = "Date">Sun Jun 14 19:59:02 2026
+</item>
+<item name = "Version">2025.2 (Build 6295257 on Nov 14 2025)</item>
+<item name = "Project">sobel_hls</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">zynq</item>
+<item name = "Target device">xc7z020-clg400-1</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">8.00 ns, 6.508 ns, 2.16 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">389, 21288973, 3.112 us, 0.170 sec, 389, 21288973, no</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_sobel_core_Pipeline_COL_fu_78">sobel_core_Pipeline_COL, 136, 4616, 1.088 us, 36.928 us, 0, 0, loop pipeline stp</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- ROW">387, 21288971, 3 ~ 4619, -, -, 129 ~ 4609, no</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 233, -</column>
+<column name="FIFO">-, -, -, -, -</column>
+<column name="Instance">14, -, 653, 848, -</column>
+<column name="Memory">-, -, -, -, -</column>
+<column name="Multiplexer">-, -, 0, 67, -</column>
+<column name="Register">-, -, 230, -, -</column>
+<specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
+<specialColumn name="Utilization (%)">5, 0, ~0, 2, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="grp_sobel_core_Pipeline_COL_fu_78">sobel_core_Pipeline_COL, 14, 0, 653, 848, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="add_ln63_fu_107_p2">+, 0, 0, 40, 33, 1</column>
+<column name="ir_2_fu_142_p2">+, 0, 0, 38, 31, 1</column>
+<column name="ap_block_state5_on_subcall_done">and, 0, 0, 2, 1, 1</column>
+<column name="icmp_ln63_fu_137_p2">icmp, 0, 0, 39, 32, 32</column>
+<column name="icmp_ln75_1_fu_148_p2">icmp, 0, 0, 39, 32, 32</column>
+<column name="icmp_ln75_fu_118_p2">icmp, 0, 0, 40, 33, 1</column>
+<column name="ap_block_state1">or, 0, 0, 2, 1, 1</column>
+<column name="select_ln70_fu_123_p3">select, 0, 0, 33, 1, 33</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="H_blk_n">9, 2, 1, 2</column>
+<column name="W_blk_n">9, 2, 1, 2</column>
+<column name="ap_NS_fsm">31, 6, 1, 6</column>
+<column name="ap_done">9, 2, 1, 2</column>
+<column name="ir_fu_62">9, 2, 31, 62</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="H_1_reg_174">32, 0, 32, 0</column>
+<column name="add_ln63_reg_189">33, 0, 33, 0</column>
+<column name="ap_CS_fsm">5, 0, 5, 0</column>
+<column name="ap_done_reg">1, 0, 1, 0</column>
+<column name="empty_reg_180">31, 0, 31, 0</column>
+<column name="grp_sobel_core_Pipeline_COL_fu_78_ap_start_reg">1, 0, 1, 0</column>
+<column name="icmp_ln75_1_reg_211">1, 0, 1, 0</column>
+<column name="ir_2_reg_206">31, 0, 31, 0</column>
+<column name="ir_fu_62">31, 0, 31, 0</column>
+<column name="select_ln70_reg_195">33, 0, 33, 0</column>
+<column name="tmp_4_reg_216">30, 0, 30, 0</column>
+<column name="tmp_reg_185">1, 0, 1, 0</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="ap_clk">in, 1, ap_ctrl_hs, sobel_core, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, sobel_core, return value</column>
+<column name="ap_start">in, 1, ap_ctrl_hs, sobel_core, return value</column>
+<column name="ap_done">out, 1, ap_ctrl_hs, sobel_core, return value</column>
+<column name="ap_continue">in, 1, ap_ctrl_hs, sobel_core, return value</column>
+<column name="ap_idle">out, 1, ap_ctrl_hs, sobel_core, return value</column>
+<column name="ap_ready">out, 1, ap_ctrl_hs, sobel_core, return value</column>
+<column name="W_dout">in, 32, ap_fifo, W, pointer</column>
+<column name="W_empty_n">in, 1, ap_fifo, W, pointer</column>
+<column name="W_read">out, 1, ap_fifo, W, pointer</column>
+<column name="W_num_data_valid">in, 3, ap_fifo, W, pointer</column>
+<column name="W_fifo_cap">in, 3, ap_fifo, W, pointer</column>
+<column name="H_dout">in, 32, ap_fifo, H, pointer</column>
+<column name="H_empty_n">in, 1, ap_fifo, H, pointer</column>
+<column name="H_read">out, 1, ap_fifo, H, pointer</column>
+<column name="H_num_data_valid">in, 3, ap_fifo, H, pointer</column>
+<column name="H_fifo_cap">in, 3, ap_fifo, H, pointer</column>
+<column name="gray_s_dout">in, 14, ap_fifo, gray_s, pointer</column>
+<column name="gray_s_empty_n">in, 1, ap_fifo, gray_s, pointer</column>
+<column name="gray_s_read">out, 1, ap_fifo, gray_s, pointer</column>
+<column name="gray_s_num_data_valid">in, 7, ap_fifo, gray_s, pointer</column>
+<column name="gray_s_fifo_cap">in, 7, ap_fifo, gray_s, pointer</column>
+<column name="out_s_din">out, 8, ap_fifo, out_s, pointer</column>
+<column name="out_s_full_n">in, 1, ap_fifo, out_s, pointer</column>
+<column name="out_s_write">out, 1, ap_fifo, out_s, pointer</column>
+<column name="out_s_num_data_valid">in, 32, ap_fifo, out_s, pointer</column>
+<column name="out_s_fifo_cap">in, 32, ap_fifo, out_s, pointer</column>
+</table>
+</item>
+</section>
+</profile>

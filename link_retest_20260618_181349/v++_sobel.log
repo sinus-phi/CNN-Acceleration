@@ -1,0 +1,4 @@
+ERROR: [v++ 84-3] Invalid Environment was detected: Environment variable 'XILINX_VIVADO' was expected to be set and it was not set.
+
+INFO: [v++ 60-1662] Stopping dispatch session having empty uuid.
+INFO: [v++ 60-1653] Closing dispatch client.

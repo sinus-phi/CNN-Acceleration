@@ -1,0 +1,14 @@
+DEBUG: [SdxLink 83-4806] message level DEBUG
+DEBUG: [SdxLink 83-4806] xpfm file path platform/pynqz2/pynqz2_platform_2025_2.xpfm
+DEBUG: [SdxLink 83-4806] .xo file --xo sobel_hls/hls_sobel.xo
+DEBUG: [SdxLink 83-4806] target option --target hw
+DEBUG: [SdxLink 83-4806] kernel instance --nk hls_sobel:1
+DEBUG: [SdxLink 83-4806] sp instance --sp hls_sobel_1.m_axi_gmem0:HP0
+DEBUG: [SdxLink 83-4806] sp instance --sp hls_sobel_1.m_axi_gmem1:HP2
+DEBUG: [SdxLink 83-4806] output directory --output_dir sltest/int
+DEBUG: [SdxLink 83-4806] temp directory --temp_dir sltest/tmp
+DEBUG: [SdxLink 83-4823] Using default platform clock ID 19
+DEBUG: [SdxLink 83-4823] Process XO file C:/Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls_sobel.xo
+DEBUG: [SdxLink 83-4823] Create XO directory C:/Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sltest\tmp\iprepo\temp\xo0
+DEBUG: [SdxLink 83-4823] XO extract C:/Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls_sobel.xo
+DEBUG: [SdxLink 83-4823] XO C:/Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sobel_hls\hls_sobel.xo xo.xml C:/Users\pjw98\Documents\TUM\SS26\CNN-PL_SS26\lab1\hw\sltest\tmp\iprepo\temp\xo0\xo.xml VersionMajor 7 VersionMinor 4

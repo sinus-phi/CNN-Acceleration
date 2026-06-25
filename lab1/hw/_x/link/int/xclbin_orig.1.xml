@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="sobel">
+  <platform vendor="tum-caps" boardid="pynq-z2" name="pynqz2_platform" featureRomTime="0">
+    <version major="2025" minor="2"/>
+    <description/>
+    <board name="tul.com.tw:pynq-z2:1.0" vendor="tul.com.tw" fpga="xc7z020clg400-1">
+      <interfaces/>
+      <images>
+        <image name="pynq_z2.jpg" type="HDPI"/>
+        <image name="" type="MDPI"/>
+        <image name="" type="LDPI"/>
+      </images>
+      <id>
+        <vendor/>
+        <device/>
+        <subsystem/>
+      </id>
+    </board>
+    <build_flow/>
+    <host architecture="unknown"/>
+    <device name="fpga0" fpgaDevice="zynq:xc7z020:clg400:-1" addrWidth="0">
+      <core name="OCL_REGION_0" target="bitstream" type="clc_region" clockFreq="0MHz" numComputeUnits="60">
+        <kernel name="hls_sobel" language="c" vlnv="xilinx.com:hls:hls_sobel:1.0" preferredWorkGroupSizeMultiple="0" workGroupSize="1" debug="false" interrupt="true" hwControlProtocol="ap_ctrl_chain" countedAutoRestart="0" deadlockDetection="local" mailbox="none" swReset="false">
+          <port name="M_AXI_GMEM0" mode="master" range="0xFFFFFFFF" dataWidth="32" portType="addressable" base="0x0"/>
+          <port name="M_AXI_GMEM1" mode="master" range="0xFFFFFFFF" dataWidth="8" portType="addressable" base="0x0"/>
+          <port name="S_AXI_CONTROL" mode="slave" range="0x38" dataWidth="32" portType="addressable" base="0x0"/>
+          <arg name="W" addressQualifier="0" id="0" port="S_AXI_CONTROL" size="0x4" offset="0x10" hostOffset="0x0" hostSize="0x4" type="unsigned int"/>
+          <arg name="H" addressQualifier="0" id="1" port="S_AXI_CONTROL" size="0x4" offset="0x18" hostOffset="0x0" hostSize="0x4" type="unsigned int"/>
+          <arg name="img_in" addressQualifier="1" id="2" port="M_AXI_GMEM0" size="0x8" offset="0x20" hostOffset="0x0" hostSize="0x8" type="void*"/>
+          <arg name="img_out" addressQualifier="1" id="3" port="M_AXI_GMEM1" size="0x8" offset="0x2C" hostOffset="0x0" hostSize="0x8" type="void*"/>
+          <compileWorkGroupSize x="1" y="1" z="1"/>
+          <maxWorkGroupSize x="1" y="1" z="1"/>
+          <string_table/>
+          <instance name="hls_sobel_1"/>
+        </kernel>
+      </core>
+    </device>
+  </platform>
+</project>

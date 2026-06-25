@@ -1,0 +1,59 @@
+[
+  {
+    "directory": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls",
+    "arguments": [
+      "C:\\AMDDesignTools\\2025.2\\Vitis\\win64\\tools\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=C:\\AMDDesignTools\\2025.2\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls",
+      "-hls-syn-headers-dir=C:\\AMDDesignTools\\2025.2\\Vitis\\common\\technology\\autopilot",
+      "-fhlstoplevel=hls_sobel",
+      "-IC:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/hw/src",
+      "-IC:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/util",
+      "-c",
+      "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\src\\sobel.cpp"
+    ],
+    "file": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\src\\sobel.cpp"
+  },
+  {
+    "directory": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls",
+    "arguments": [
+      "C:\\AMDDesignTools\\2025.2\\Vitis\\win64\\tools\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=C:\\AMDDesignTools\\2025.2\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=C:\\AMDDesignTools\\2025.2\\Vitis\\include",
+      "-IC:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/hw/src",
+      "-IC:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/util",
+      "-c",
+      "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\util\\util.cpp"
+    ],
+    "file": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\util\\util.cpp"
+  },
+  {
+    "directory": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls",
+    "arguments": [
+      "C:\\AMDDesignTools\\2025.2\\Vitis\\win64\\tools\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=C:\\AMDDesignTools\\2025.2\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=C:\\AMDDesignTools\\2025.2\\Vitis\\include",
+      "-IC:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/hw/src",
+      "-IC:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/util",
+      "-c",
+      "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\util\\ref_sobel.cpp"
+    ],
+    "file": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\util\\ref_sobel.cpp"
+  },
+  {
+    "directory": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls",
+    "arguments": [
+      "C:\\AMDDesignTools\\2025.2\\Vitis\\win64\\tools\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=C:\\AMDDesignTools\\2025.2\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=C:\\AMDDesignTools\\2025.2\\Vitis\\include",
+      "-IC:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/hw/src",
+      "-IC:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/lab1/util",
+      "-c",
+      "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\src\\tb_sobel.cpp"
+    ],
+    "file": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\src\\tb_sobel.cpp"
+  }
+]

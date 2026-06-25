@@ -1,0 +1,60 @@
+===============================================================================
+Version:    v++ v2025.2 (64-bit)
+Build:      SW Build 6295257 on 2025-11-13-08:29:27
+Copyright:  Copyright 1986-2025 Xilinx, Inc. All Rights Reserved.
+Created:    Sun Jun 14 20:47:42 2026
+===============================================================================
+
+-------------------------------------------------------------------------------
+Design Name:             hls_sobel
+Target Device:           tum-caps:pynq-z2:pynqz2_platform:2025.2
+Target Clock:            150.000000MHz
+Total number of kernels: 1
+-------------------------------------------------------------------------------
+
+Kernel Summary
+Kernel Name  Type  Target              OpenCL Library  Compute Units
+-----------  ----  ------------------  --------------  -------------
+hls_sobel    c     fpga0:OCL_REGION_0  hls_sobel       1
+
+
+-------------------------------------------------------------------------------
+OpenCL Binary:     hls_sobel
+Kernels mapped to: clc_region
+
+Timing Information (MHz)
+Compute Unit  Kernel Name  Module Name                  Target Frequency  Estimated Frequency
+------------  -----------  ---------------------------  ----------------  -------------------
+hls_sobel_1   hls_sobel    entry_proc                   149.925034        411.015198
+hls_sobel_1   hls_sobel    Block_entry_proc             149.925034        253.164551
+hls_sobel_1   hls_sobel    load_gray                    149.925034        169.004562
+hls_sobel_1   hls_sobel    sobel_core_Pipeline_COL      149.925034        153.657043
+hls_sobel_1   hls_sobel    sobel_core                   149.925034        153.657043
+hls_sobel_1   hls_sobel    store_result_Pipeline_STORE  149.925034        174.580994
+hls_sobel_1   hls_sobel    store_result                 149.925034        174.580994
+hls_sobel_1   hls_sobel    hls_sobel                    149.925034        153.657043
+
+Latency Information
+Compute Unit  Kernel Name  Module Name                  Start Interval    Best (cycles)  Avg (cycles)  Worst (cycles)  Best (absolute)  Avg (absolute)  Worst (absolute)
+------------  -----------  ---------------------------  ----------------  -------------  ------------  --------------  ---------------  --------------  ----------------
+hls_sobel_1   hls_sobel    entry_proc                   0                 0              0             0               0 ns             0 ns            0 ns
+hls_sobel_1   hls_sobel    Block_entry_proc             4                 4              4             4               26.668 ns        26.668 ns       26.668 ns
+hls_sobel_1   hls_sobel    load_gray                    16461 ~ 16777293  16461          8396877       16777293        0.110 ms         55.982 ms       0.112 sec
+hls_sobel_1   hls_sobel    sobel_core_Pipeline_COL      130 ~ 4610        135            2375          4615            0.900 us         15.834 us       30.768 us
+hls_sobel_1   hls_sobel    sobel_core                   390 ~ 21284365    390            2821482       21284365        2.600 us         18.811 ms       0.142 sec
+hls_sobel_1   hls_sobel    store_result_Pipeline_STORE  16385 ~ 16777217  16387          8396803       16777219        0.109 ms         55.981 ms       0.112 sec
+hls_sobel_1   hls_sobel    store_result                 16459 ~ 16777291  16459          8396875       16777291        0.110 ms         55.982 ms       0.112 sec
+hls_sobel_1   hls_sobel    hls_sobel                    16460 ~ 21284366  16537          8396953       21284437        0.110 ms         55.982 ms       0.142 sec
+
+Area Information
+Compute Unit  Kernel Name  Module Name                  FF    LUT   DSP  BRAM  URAM
+------------  -----------  ---------------------------  ----  ----  ---  ----  ----
+hls_sobel_1   hls_sobel    entry_proc                   3     29    0    0     0
+hls_sobel_1   hls_sobel    Block_entry_proc             254   79    0    0     0
+hls_sobel_1   hls_sobel    load_gray                    365   319   0    0     0
+hls_sobel_1   hls_sobel    sobel_core_Pipeline_COL      669   876   0    14    0
+hls_sobel_1   hls_sobel    sobel_core                   932   1182  0    14    0
+hls_sobel_1   hls_sobel    store_result_Pipeline_STORE  44    139   0    0     0
+hls_sobel_1   hls_sobel    store_result                 277   755   0    0     0
+hls_sobel_1   hls_sobel    hls_sobel                    4100  4833  0    16    0
+-------------------------------------------------------------------------------

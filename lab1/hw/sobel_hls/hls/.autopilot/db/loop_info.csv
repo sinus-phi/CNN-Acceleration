@@ -1,0 +1,4 @@
+load_gray_U0,LOAD,pp_loop_status1.csv
+sobel_core_U0,ROW,seq_loop_status1.csv
+sobel_core_U0.grp_sobel_core_Pipeline_COL_fu_78,COL,upc_loop_status1.csv
+store_result_U0.grp_store_result_Pipeline_STORE_fu_75,STORE,upc_loop_status2.csv

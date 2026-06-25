@@ -1,0 +1,43 @@
+
+*** Running loader
+    with args -exec vitis_hls -f mini_copy.tcl -messageDb vitis_hls.pb
+
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2025.2 (64-bit)
+  **** SW Build 6295257 on Nov 14 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Jun 14 21:19:11 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source C:/AMDDesignTools/2025.2/Vitis/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'pjw98' on host 'sinus-phi' (Windows NT_amd64 version 10.0) on Sun Jun 14 21:19:13 +0200 2026
+INFO: [HLS 200-10] In directory 'C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/mini_copy/mini_copy'
+WARNING: [HLS 200-2053] The vitis_hls executable is deprecated. Consider using vitis-run --mode hls --tcl
+Sourcing Tcl script 'mini_copy.tcl'
+INFO: [HLS 200-1510] Running: open_project mini_copy 
+WARNING: [HLS 200-2182] The 'mini_copy' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution 'C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/mini_copy/mini_copy/mini_copy'.
+INFO: [HLS 200-1510] Running: set_top mini_copy 
+INFO: [HLS 200-1510] Running: add_files C:/tmp/cnnpl_minlink_kv260_20260614/mini_copy.cpp 
+INFO: [HLS 200-10] Adding design file 'C:/tmp/cnnpl_minlink_kv260_20260614/mini_copy.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -flow_target vitis solution 
+INFO: [HLS 200-10] Creating and opening solution 'C:/Users/pjw98/Documents/TUM/SS26/CNN-PL_SS26/_x/mini_copy/mini_copy/mini_copy/solution'.
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1510] Running: set_part xck26-sfvc784-2LV-c 
+ERROR: [HLS 200-1023] Part 'xck26-sfvc784-2LV-c' is not installed.
+command 'create_platform' returned error code
+    while executing
+"source mini_copy.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel \#0 [list source $tclfile] "
+
+INFO: [HLS 200-112] Total CPU user time: 2 seconds. Total CPU system time: 3 seconds. Total elapsed time: 4.681 seconds; peak allocated memory: 63.809 MB.

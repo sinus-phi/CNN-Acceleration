@@ -1,0 +1,132 @@
+
+
+================================================================
+== Vitis HLS Report for 'Block_entry_proc'
+================================================================
+* Date:           Sun Jun 14 19:58:55 2026
+
+* Version:        2025.2 (Build 6295257 on Nov 14 2025)
+* Project:        sobel_hls
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  5.745 ns|     2.16 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+    |   min   |   max   |    min    |    max    | min | max |   Type  |
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |        2|        2|  16.000 ns|  16.000 ns|    2|    2|       no|
+    +---------+---------+-----------+-----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 2
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 3
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 5.74>
+ST_1 : Operation 4 [1/1] (0.00ns)   --->   "%H_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %H"   --->   Operation 4 'read' 'H_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%W_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %W"   --->   Operation 5 'read' 'W_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] ( I:2.92ns O:2.92ns )   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_fifo.i32P0A, i32 %H_c, i32 %H_read"   --->   Operation 6 'write' 'write_ln0' <Predicate = true> <Delay = 2.92> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 3.63> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 32> <Depth = 3> <FIFO>
+ST_1 : Operation 7 [1/1] ( I:2.92ns O:2.92ns )   --->   "%write_ln154 = write void @_ssdm_op_Write.ap_fifo.i32P0A, i32 %W_c, i32 %W_read" [src/sobel.cpp:154]   --->   Operation 7 'write' 'write_ln154' <Predicate = true> <Delay = 2.92> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 3.63> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 32> <Depth = 3> <FIFO>
+ST_1 : Operation 8 [3/3] (5.74ns)   --->   "%mul_ln154 = mul i32 %H_read, i32 %W_read" [src/sobel.cpp:154]   --->   Operation 8 'mul' 'mul_ln154' <Predicate = true> <Delay = 5.74> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 2> <II = 1> <Delay = 5.74> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 2 <SV = 1> <Delay = 5.74>
+ST_2 : Operation 9 [2/3] (5.74ns)   --->   "%mul_ln154 = mul i32 %H_read, i32 %W_read" [src/sobel.cpp:154]   --->   Operation 9 'mul' 'mul_ln154' <Predicate = true> <Delay = 5.74> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 2> <II = 1> <Delay = 5.74> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 3 <SV = 2> <Delay = 5.74>
+ST_3 : Operation 10 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %H_c, void @ap_fifo_str, i32 0, i32 0, void @p_str, i32 0, i32 0, void @p_str, void @p_str, void @p_str, i32 2, i32 2, i32 16, i32 16, void @p_str, void @ScalarProp_str, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 10 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 11 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %W_c, void @ap_fifo_str, i32 0, i32 0, void @p_str, i32 0, i32 0, void @p_str, void @p_str, void @p_str, i32 2, i32 2, i32 16, i32 16, void @p_str, void @ScalarProp_str, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 11 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 12 [1/1] (0.00ns)   --->   "%specinterface_ln154 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_17, i32 0, i32 0, void @empty_0, i32 0, i32 0, void @empty_0, void @empty_0, void @empty_0, i32 0, i32 0, i32 0, i32 0, void @empty_0, void @empty_0, i32 4294967295, i32 0, i32 0, i32 0" [src/sobel.cpp:154]   --->   Operation 12 'specinterface' 'specinterface_ln154' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 13 [1/3] (5.74ns)   --->   "%mul_ln154 = mul i32 %H_read, i32 %W_read" [src/sobel.cpp:154]   --->   Operation 13 'mul' 'mul_ln154' <Predicate = true> <Delay = 5.74> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 2> <II = 1> <Delay = 5.74> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 14 [1/1] (0.00ns)   --->   "%ret_ln154 = ret i32 %mul_ln154" [src/sobel.cpp:154]   --->   Operation 14 'ret' 'ret_ln154' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 8.000ns, clock uncertainty: 2.160ns.
+
+ <State 1>: 5.745ns
+The critical path consists of the following:
+	wire read operation ('H_read') on port 'H' [6]  (0.000 ns)
+	'mul' operation 32 bit ('mul_ln154', src/sobel.cpp:154) [12]  (5.745 ns)
+
+ <State 2>: 5.745ns
+The critical path consists of the following:
+	'mul' operation 32 bit ('mul_ln154', src/sobel.cpp:154) [12]  (5.745 ns)
+
+ <State 3>: 5.745ns
+The critical path consists of the following:
+	'mul' operation 32 bit ('mul_ln154', src/sobel.cpp:154) [12]  (5.745 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

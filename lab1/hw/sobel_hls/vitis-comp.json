@@ -1,0 +1,9 @@
+{
+  "name": "sobel_hls",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": ["..\/config\/hls.cfg"],
+    "work_dir": "."
+  }
+}

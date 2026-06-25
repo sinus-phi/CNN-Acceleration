@@ -1,0 +1,398 @@
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 162, Column: 2 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          'load_gray(int, pixel_t const*, hls::stream<ap_uint<14>, 0>&)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 25, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 163, Column: 2 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          'sobel_core(int, int, hls::stream<ap_uint<14>, 0>&, hls::stream<unsigned char, 0>&)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 44, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 164, Column: 2 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          'store_result(int, hls::stream<unsigned char, 0>&, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 123, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 162, Column: 2 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          'load_gray(int, pixel_t const*, hls::stream<ap_uint<14>, 0>&)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 25, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 163, Column: 2 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          'sobel_core(int, int, hls::stream<ap_uint<14>, 0>&, hls::stream<unsigned char, 0>&)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 44, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 164, Column: 2 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          'store_result(int, hls::stream<unsigned char, 0>&, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 123, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+Function:        apatb_hls_sobel_ir
+Args:            
+  - Callee:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          apatb_hls_sobel_ir
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Passed
+Pass:            reflow-aggr
+Name:            AggrSucc
+Function:        apatb_hls_sobel_ir
+Args:            
+  - String:          'Aggregating '
+  - HwTyName:        maxi
+  - String:          ' variable '''
+  - Name:            img_in
+  - String:          ''' with '
+  - AggregateTypeName: 'compact=none'
+  - String:          ' mode in '
+  - Bitwidth:        '32'
+  - String:          '-bits'
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: src/sobel.cpp, Line: 27, Column: 2 }
+Function:        _ZL9load_grayiPK7pixel_tRN3hls6streamI7ap_uintILi14EELi0EEE
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        img_in5seq
+  - ArrayName:       img_in
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        LOAD
+  - String:          ' '
+  - LoopLoc:         'src/sobel.cpp:27:2'
+  - String:          ' '
+  - Function:        'load_gray(int, pixel_t const*, hls::stream<ap_uint<14>, 0>&)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 25, Column: 0 }
+  - String:          ' '
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      load
+    DebugLoc:        { File: src/sobel.cpp, Line: 30, Column: 16 }
+  - OrigDirection:   read
+  - OrigID:          for.inc.load.6
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: src/sobel.cpp, Line: 125, Column: 2 }
+Function:        _ZL12store_resultiRN3hls6streamIhLi0EEEPh
+Args:            
+  - String:          'Sequential '
+  - Direction:       write
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        img_out2seq
+  - ArrayName:       img_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        STORE
+  - String:          ' '
+  - LoopLoc:         'src/sobel.cpp:125:2'
+  - String:          ' '
+  - Function:        'store_result(int, hls::stream<unsigned char, 0>&, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 123, Column: 0 }
+  - String:          ' '
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      store
+    DebugLoc:        { File: src/sobel.cpp, Line: 128, Column: 14 }
+  - OrigDirection:   write
+  - OrigID:          for.inc.store.5
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            BadAccessLen
+DebugLoc:        { File: src/sobel.cpp, Line: 27, Column: 2 }
+Function:        _ZL9load_grayiPK7pixel_tRN3hls6streamI7ap_uintILi14EELi0EEE
+Args:            
+  - String:          Sequential access length is not divisible by 2
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: src/sobel.cpp, Line: 27, Column: 2 }
+  - OrigDirection:   read
+  - OrigID:          img_in5seq
+  - ArrayName:       img_in
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        LOAD
+  - String:          ' '
+  - LoopLoc:         'src/sobel.cpp:27:2'
+  - String:          ' '
+  - Function:        'load_gray(int, pixel_t const*, hls::stream<ap_uint<14>, 0>&)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 25, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            BadAccessLen
+DebugLoc:        { File: src/sobel.cpp, Line: 125, Column: 2 }
+Function:        _ZL12store_resultiRN3hls6streamIhLi0EEEPh
+Args:            
+  - String:          Sequential access length is not divisible by 2
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: src/sobel.cpp, Line: 125, Column: 2 }
+  - OrigDirection:   write
+  - OrigID:          img_out2seq
+  - ArrayName:       img_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        STORE
+  - String:          ' '
+  - LoopLoc:         'src/sobel.cpp:125:2'
+  - String:          ' '
+  - Function:        'store_result(int, hls::stream<unsigned char, 0>&, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 123, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-loop-flatten-cost-model
+Name:            FlattenOffInference
+DebugLoc:        { File: src/sobel.cpp, Line: 63, Column: 2 }
+Function:        _ZL10sobel_coreiiRN3hls6streamI7ap_uintILi14EELi0EEERNS0_IhLi0EEE
+Args:            
+  - String:          'Disabling loop flattening for loop '''
+  - LoopName:        ROW
+  - String:          '''.'
+...
+--- !Passed
+Pass:            reflow-loop-flatten-cost-model
+Name:            AutoParallelPerformanceDrivenVerbosePassed
+DebugLoc:        { File: src/sobel.cpp, Line: 63, Column: 2 }
+Function:        _ZL10sobel_coreiiRN3hls6streamI7ap_uintILi14EELi0EEERNS0_IhLi0EEE
+Args:            
+  - PragmaType:      loop_flatten
+  - String:          ' '
+  - PragmaOptions:   'off '
+  - String:          ' '
+  - PragmaIsAuto:    '1'
+  - String:          ' '
+  - PragmaFunction:  sobel_core
+  - String:          ' '
+  - PragmaSrcLoc:    'src/sobel.cpp:71:1'
+    DebugLoc:        { File: src/sobel.cpp, Line: 71, Column: 1 }
+  - LoopName:        ROW
+  - String:          ' '
+  - LoopLoc:         'src/sobel.cpp:63:2'
+    DebugLoc:        { File: src/sobel.cpp, Line: 63, Column: 2 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredVerboseSummary
+DebugLoc:        { File: src/sobel.cpp, Line: 27, Column: 2 }
+Function:        _ZL9load_grayiPK7pixel_tRN3hls6streamI7ap_uintILi14EELi0EEE.1
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       reads
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length and bit width '
+  - Width:           '32'
+  - String:          ' has been inferred.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        LOAD
+  - String:          ' '
+  - LoopLoc:         'src/sobel.cpp:27:2'
+  - String:          ' '
+  - Function:        'load_gray(int, pixel_t const*, hls::stream<ap_uint<14>, 0>&) (.1)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 25, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredSummary
+DebugLoc:        { File: src/sobel.cpp, Line: 27, Column: 2 }
+Function:        _ZL9load_grayiPK7pixel_tRN3hls6streamI7ap_uintILi14EELi0EEE.1
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       reads
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length and bit width '
+  - Width:           '32'
+  - String:          ' in loop '''
+  - LoopName:        LOAD
+  - String:          '''('
+  - LoopLoc:         'src/sobel.cpp:27:2'
+  - String:          ')'
+  - String:          ' has been inferred on bundle '''
+  - BundleName:      gmem0
+  - String:          '''.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredVerboseSummary
+DebugLoc:        { File: src/sobel.cpp, Line: 125, Column: 2 }
+Function:        _ZL12store_resultiRN3hls6streamIhLi0EEEPh.1
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length and bit width '
+  - Width:           '8'
+  - String:          ' has been inferred.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        STORE
+  - String:          ' '
+  - LoopLoc:         'src/sobel.cpp:125:2'
+  - String:          ' '
+  - Function:        'store_result(int, hls::stream<unsigned char, 0>&, unsigned char*) (.1)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 123, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredSummary
+DebugLoc:        { File: src/sobel.cpp, Line: 125, Column: 2 }
+Function:        _ZL12store_resultiRN3hls6streamIhLi0EEEPh.1
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length and bit width '
+  - Width:           '8'
+  - String:          ' in loop '''
+  - LoopName:        STORE
+  - String:          '''('
+  - LoopLoc:         'src/sobel.cpp:125:2'
+  - String:          ')'
+  - String:          ' has been inferred on bundle '''
+  - BundleName:      gmem1
+  - String:          '''.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 154, Column: 18 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          Block_entry_proc
+    DebugLoc:        { File: src/sobel.cpp, Line: 0, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 162, Column: 2 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          'load_gray(int, pixel_t const*, hls::stream<ap_uint<14>, 0>&) (.1)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 0, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 163, Column: 2 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          'sobel_core(int, int, hls::stream<ap_uint<14>, 0>&, hls::stream<unsigned char, 0>&)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 44, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: src/sobel.cpp, Line: 164, Column: 2 }
+Function:        _Z9hls_sobeliiPK7pixel_tPh
+Args:            
+  - Callee:          'store_result(int, hls::stream<unsigned char, 0>&, unsigned char*) (.1)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 0, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'hls_sobel(int, int, pixel_t const*, unsigned char*)'
+    DebugLoc:        { File: src/sobel.cpp, Line: 139, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...

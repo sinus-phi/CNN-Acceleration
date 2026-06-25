@@ -1,0 +1,23 @@
+06/18/26 18:15:06: Running xcd server. This server was built by gradle.
+06/18/26 18:15:06: Server was asked to start on port: '56834'
+06/18/26 18:15:06: Server is using token UUID: 'e6365b48-c60f-4dab-a95a-048b078c480b'
+06/18/26 18:15:06: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+06/18/26 18:15:06: Attempting to start server on port '56834'
+06/18/26 18:15:06: Running Dispatch Server
+06/18/26 18:15:06: Version 2.2.0
+06/18/26 18:15:08: Dispatch Server: Accepted socket connection from client
+06/18/26 18:15:08: Starting Socket connection
+06/18/26 18:15:08: EXCHANGE_TOKEN received, server token: e6365b48-c60f-4dab-a95a-048b078c480b, passed token: e6365b48-c60f-4dab-a95a-048b078c480b
+06/18/26 18:15:09: DISPATCH_HANDLER: Adding handler from function makeHandler in library xv_system_diagram
+06/18/26 18:15:09: SESSION_MGR: creating session with session uuid: '10a7cabb-43b4-4062-9ecd-87ea84067b13' and name 'v++_link_sobel'
+06/18/26 18:15:09: KERNEL_SVC: creating session with uuid: '10a7cabb-43b4-4062-9ecd-87ea84067b13' and name 'v++_link_sobel'
+06/18/26 18:15:09: GUIDANCE_SMGR: creating guidance session with uuid: '10a7cabb-43b4-4062-9ecd-87ea84067b13' and name 'v++_link_sobel'
+06/18/26 18:15:09: SYSTEM_DIAGRAM: creating session with uuid: '10a7cabb-43b4-4062-9ecd-87ea84067b13' and name 'v++_link_sobel'
+06/18/26 18:15:22: SESSION_MGR: closing session for UUID '10a7cabb-43b4-4062-9ecd-87ea84067b13' with name 'v++_link_sobel'
+06/18/26 18:15:22: KERNEL_SVC: closing session for UUID '10a7cabb-43b4-4062-9ecd-87ea84067b13' with name 'v++_link_sobel'
+06/18/26 18:15:22: GUIDANCE_SMGR: closing session for UUID '10a7cabb-43b4-4062-9ecd-87ea84067b13' with name 'v++_link_sobel'
+06/18/26 18:15:23: SYSTEM_DIAGRAM: closing session for UUID '10a7cabb-43b4-4062-9ecd-87ea84067b13' with name 'v++_link_sobel'
+06/18/26 18:15:23: STOP_SERVER received, server token: e6365b48-c60f-4dab-a95a-048b078c480b, passed token: e6365b48-c60f-4dab-a95a-048b078c480b
+06/18/26 18:15:23: Socket received request to stop server.
+06/18/26 18:15:23: Dispatch Server: do_await_stop
+06/18/26 18:15:23: SERVER: destructor for server bound to port 56834

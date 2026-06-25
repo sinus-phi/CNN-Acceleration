@@ -1,0 +1,24 @@
+{
+  "sessions": {
+    "019ec6f5-bdc9-7301-9873-8bae17897917": {
+      "ordinary_no_progress_guard": {
+        "fingerprint": "ordinary|빠른 검수 기준으로는 [submission_ready](c:/users/pjw98/documents/tum/ss26/cnn-pl_ss26/submission_ready)를 그대로 압축하면 됩니다. 단, **완전 무결한 lab.pdf 준수는 아닙니다**. 이유는 `lab.pdf`가 “most optimized `.xclbin` 포함”을 명시하는데, 우리는 windows vitis `system_link` 실패 때문에 유효한 `.xclbin`이 없고 대신 검증된 `sobel.bit/sobel.hwh`를 넣은 상태입니다. 이건 `readme.txt`에 명확히 적어뒀습니다. 방금 최종 검수하면서 고친 것: - `readme.txt` 끝에 남아 있던 claude 관련 문구 제거 - 보고서의 hls latency를 125 mhz 기준으로 정정 - figure 1도 125 mhz 기준으로 재생성 - `submission_ready/report.pdf` 최신본으로 갱신 최종 상태: - 파일 수 `21`, 약 `6.127 mb` - `report.pdf`는 3페이지, 벤치마크 figure 포함 - `lab1/` 템플릿 구조 유지 - 로그/중간산출물/덤프/`.xo`/깨진 `.xclbin` 없음 - ai 도구명, 개인 절대경로 흔적 없음 - 정확도/성능/최적화/latency 비교는 `lab.pdf` 요구와 잘 대응됨 판단: **제출은 가능**합니다. 다만 채점자가 `.xclbin` 존재를 기계적으로 요구하면 리스크가 있습니다. 압축할 때는 `submission_ready` 안의 `lab1/`, `report.pdf`, `readme.txt`가 archive 최상단에 오게 묶는 게 가장 깔끔합니다. lab.pdf는 `gz/gzip/tar.gz`를 언급하므로 가능하면 `.tar.gz`가 더 안전합니다.",
+        "first_seen_at": "2026-06-14T21:49:20.257Z",
+        "last_seen_at": "2026-06-14T21:49:20.257Z",
+        "repeat_count": 1,
+        "last_turn_id": "019ec818-a143-7512-913d-b97bdb391052",
+        "last_thread_id": null
+      }
+    },
+    "019ec7f8-9180-7c10-b066-b0d903677860": {
+      "ordinary_no_progress_guard": {
+        "fingerprint": "ordinary|완성했습니다. 결과 요약을 반영해서 [lab1_report_draft.tex](</c:/users/pjw98/documents/tum/ss26/cnn-pl_ss26/lab1_report_draft.tex:1>)를 제출 가능한 본문으로 채웠고, pdf도 다시 생성했습니다: [lab1_report_draft.pdf](</c:/users/pjw98/documents/tum/ss26/cnn-pl_ss26/lab1_report_draft.pdf>). 추가한 그림: - [latency_128_comparison.pdf](</c:/users/pjw98/documents/tum/ss26/cnn-pl_ss26/report_figures/latency_128_comparison.pdf>) - [runtime_scaling_speedup.pdf](</c:/users/pjw98/documents/tum/ss26/cnn-pl_ss26/report_figures/runtime_scaling_speedup.pdf>) 검증: - `pdflatex` 빌드 성공 - pdf는 a4 3쪽 - `tbd`, placeholder, unresolved reference 없음 - 렌더링 이미지로 표/그림 배치 확인 완료 miktex가 windows 지원/업데이트 관련 환경 알림을 출력하지만, latex 컴파일 자체는 정상 완료됐습니다.",
+        "first_seen_at": "2026-06-14T21:35:32.210Z",
+        "last_seen_at": "2026-06-14T21:35:32.210Z",
+        "repeat_count": 1,
+        "last_turn_id": "019ec80a-2a97-7223-8eca-3a26ac14b656",
+        "last_thread_id": null
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+Option Map File Used: 'C:/Xilinx/2025.2/Vitis/data\vitis\vpp\optMap.xml'
+
+****** v++ v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-08:29:27
+  **** Start of session at: Thu Jun 18 18:13:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+ERROR: [v++ 84-3] Invalid Environment was detected: Environment variable 'XILINX_VIVADO' was expected to be set and it was not set.
+
+INFO: [v++ 60-1662] Stopping dispatch session having empty uuid.
+INFO: [v++ 60-1653] Closing dispatch client.

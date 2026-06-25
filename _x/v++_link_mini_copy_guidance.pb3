@@ -1,0 +1,3 @@
+
+ï
+v++_link_mini_copy$8ed8fdbe-b861-4723-9e45-3c5f23175b12"²C:/AMDDesignTools/2025.2/Vitis/bin/unwrapped/win64.o/v++.exe  --vivado.prop "run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}" --advanced.misc "report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}" --advanced.misc "report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}" --link -t hw --config C:\tmp\cnnpl_minlink_20260614\link.cfg C:\tmp\cnnpl_minlink_20260614\build\mini_copy.xo -o C:\tmp\cnnpl_minlink_20260614\mini_copy.xclbin 

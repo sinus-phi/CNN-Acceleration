@@ -1,0 +1,3 @@
+
+Œ
+v++_link_sobel$10a7cabb-43b4-4062-9ecd-87ea84067b13"ÓC:/Xilinx/2025.2/Vitis/bin/unwrapped/win64.o/v++.exe  --vivado.prop "run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}" --advanced.misc "report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}" --advanced.misc "report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}" -l -t hw --config config\link.cfg -o sobel.xclbin sobel_hls\hls_sobel.xo 

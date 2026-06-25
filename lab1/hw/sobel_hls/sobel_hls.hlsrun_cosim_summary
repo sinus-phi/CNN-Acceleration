@@ -1,0 +1,226 @@
+<ENTRY>
+{
+ "thisFile": "C:/Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls\\sobel_hls.hlsrun_cosim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "06/14/26 20:00:05",
+ "timestampMillis": "1781460005080",
+ "buildStep": {
+  "cmdId": "03812e80-8412-457d-bea4-ba325d33f86e",
+  "name": "vitis-run",
+  "logFile": "C:/Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls\\logs\\sobel_hls.steps.log",
+  "commandLine": "C:/AMDDesignTools/2025.2/Vitis/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --cosim --config config/hls.cfg --work_dir sobel_hls ",
+  "args": [
+   "--mode",
+   "hls",
+   "--cosim",
+   "--config",
+   "config/hls.cfg",
+   "--work_dir",
+   "sobel_hls"
+  ],
+  "iniFiles": [],
+  "cwd": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "06/14/26 20:00:05",
+ "timestampMillis": "1781460005080",
+ "status": {
+  "cmdId": "03812e80-8412-457d-bea4-ba325d33f86e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "06/14/26 20:00:14",
+ "timestampMillis": "1781460014914",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_RTL_COSIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "hls_sobel",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "C:/Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\src\\sobel.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2025.2"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "06/14/26 20:00:14",
+ "timestampMillis": "1781460014916",
+ "buildStep": {
+  "cmdId": "fef22492-0ee2-4a1e-999c-fbb084cac1de",
+  "name": "",
+  "logFile": "C:/Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls\\hls\\hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "C:\\Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "06/14/26 20:00:14",
+ "timestampMillis": "1781460014918",
+ "status": {
+  "cmdId": "fef22492-0ee2-4a1e-999c-fbb084cac1de",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "06/14/26 20:00:14",
+ "timestampMillis": "1781460014918",
+ "report": {
+  "path": "C:/Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls\\hls\\sim\\report\\hls_sobel_cosim.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "HLS_COSIMULATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "06/14/26 20:00:14",
+ "timestampMillis": "1781460014919",
+ "report": {
+  "path": "C:/Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_DATAFLOW",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "06/14/26 20:00:14",
+ "timestampMillis": "1781460014921",
+ "report": {
+  "path": "C:/Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_FUNCTION_CALL_GRAPH_COSIM",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "06/14/26 20:00:14",
+ "timestampMillis": "1781460014922",
+ "report": {
+  "path": "C:/Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_TIMELINE_TRACE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "06/14/26 20:00:14",
+ "timestampMillis": "1781460014923",
+ "report": {
+  "path": "C:/Users\\pjw98\\Documents\\TUM\\SS26\\CNN-PL_SS26\\lab1\\hw\\sobel_hls\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_WAVE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "06/14/26 20:02:38",
+ "timestampMillis": "1781460158999",
+ "status": {
+  "cmdId": "fef22492-0ee2-4a1e-999c-fbb084cac1de",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "06/14/26 20:02:39",
+ "timestampMillis": "1781460159208",
+ "status": {
+  "cmdId": "03812e80-8412-457d-bea4-ba325d33f86e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "06/14/26 20:02:39",
+ "timestampMillis": "1781460159209",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "06/14/26 20:02:39",
+ "timestampMillis": "1781460159210",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

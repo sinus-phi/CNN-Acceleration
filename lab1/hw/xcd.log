@@ -1,0 +1,184 @@
+06/14/26 20:03:25: Running xcd server. This server was built by gradle.
+06/14/26 20:03:25: Server was asked to start on port: '53372'
+06/14/26 20:03:25: Server is using token UUID: 'cd56fce9-6e3c-4b02-b1b1-ad03ca0be2c1'
+06/14/26 20:03:25: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+06/14/26 20:03:25: Attempting to start server on port '53372'
+06/14/26 20:03:25: Running Dispatch Server
+06/14/26 20:03:25: Version 2.2.0
+06/14/26 20:03:28: Dispatch Server: Accepted socket connection from client
+06/14/26 20:03:28: Starting Socket connection
+06/14/26 20:03:28: EXCHANGE_TOKEN received, server token: cd56fce9-6e3c-4b02-b1b1-ad03ca0be2c1, passed token: cd56fce9-6e3c-4b02-b1b1-ad03ca0be2c1
+06/14/26 20:03:28: DISPATCH_HANDLER: Adding handler from function makeHandler in library xv_system_diagram
+06/14/26 20:03:28: SESSION_MGR: creating session with session uuid: 'c914332d-8644-4baf-b2d0-2fa2992cafaa' and name 'v++_link_sobel'
+06/14/26 20:03:28: KERNEL_SVC: creating session with uuid: 'c914332d-8644-4baf-b2d0-2fa2992cafaa' and name 'v++_link_sobel'
+06/14/26 20:03:28: GUIDANCE_SMGR: creating guidance session with uuid: 'c914332d-8644-4baf-b2d0-2fa2992cafaa' and name 'v++_link_sobel'
+06/14/26 20:03:28: SYSTEM_DIAGRAM: creating session with uuid: 'c914332d-8644-4baf-b2d0-2fa2992cafaa' and name 'v++_link_sobel'
+06/14/26 20:03:33: SESSION_MGR: closing session for UUID 'c914332d-8644-4baf-b2d0-2fa2992cafaa' with name 'v++_link_sobel'
+06/14/26 20:03:33: KERNEL_SVC: closing session for UUID 'c914332d-8644-4baf-b2d0-2fa2992cafaa' with name 'v++_link_sobel'
+06/14/26 20:03:33: GUIDANCE_SMGR: closing session for UUID 'c914332d-8644-4baf-b2d0-2fa2992cafaa' with name 'v++_link_sobel'
+06/14/26 20:03:33: SYSTEM_DIAGRAM: closing session for UUID 'c914332d-8644-4baf-b2d0-2fa2992cafaa' with name 'v++_link_sobel'
+06/14/26 20:03:33: STOP_SERVER received, server token: cd56fce9-6e3c-4b02-b1b1-ad03ca0be2c1, passed token: cd56fce9-6e3c-4b02-b1b1-ad03ca0be2c1
+06/14/26 20:03:33: Socket received request to stop server.
+06/14/26 20:03:33: Dispatch Server: do_await_stop
+06/14/26 20:03:33: SERVER: destructor for server bound to port 53372
+06/14/26 20:06:51: Running xcd server. This server was built by gradle.
+06/14/26 20:06:51: Server was asked to start on port: '61809'
+06/14/26 20:06:51: Server is using token UUID: 'ad6413b4-81bf-4e1e-b8df-6dcaeb5b05f7'
+06/14/26 20:06:51: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+06/14/26 20:06:51: Attempting to start server on port '61809'
+06/14/26 20:06:51: Running Dispatch Server
+06/14/26 20:06:51: Version 2.2.0
+06/14/26 20:06:54: Dispatch Server: Accepted socket connection from client
+06/14/26 20:06:54: Starting Socket connection
+06/14/26 20:06:54: EXCHANGE_TOKEN received, server token: ad6413b4-81bf-4e1e-b8df-6dcaeb5b05f7, passed token: ad6413b4-81bf-4e1e-b8df-6dcaeb5b05f7
+06/14/26 20:06:54: DISPATCH_HANDLER: Adding handler from function makeHandler in library xv_system_diagram
+06/14/26 20:06:54: SESSION_MGR: creating session with session uuid: 'cd029b80-7091-4094-89dc-a76f289a1a2b' and name 'v++_link_sobel'
+06/14/26 20:06:54: KERNEL_SVC: creating session with uuid: 'cd029b80-7091-4094-89dc-a76f289a1a2b' and name 'v++_link_sobel'
+06/14/26 20:06:54: GUIDANCE_SMGR: creating guidance session with uuid: 'cd029b80-7091-4094-89dc-a76f289a1a2b' and name 'v++_link_sobel'
+06/14/26 20:06:54: SYSTEM_DIAGRAM: creating session with uuid: 'cd029b80-7091-4094-89dc-a76f289a1a2b' and name 'v++_link_sobel'
+06/14/26 20:06:58: SESSION_MGR: closing session for UUID 'cd029b80-7091-4094-89dc-a76f289a1a2b' with name 'v++_link_sobel'
+06/14/26 20:06:58: KERNEL_SVC: closing session for UUID 'cd029b80-7091-4094-89dc-a76f289a1a2b' with name 'v++_link_sobel'
+06/14/26 20:06:58: GUIDANCE_SMGR: closing session for UUID 'cd029b80-7091-4094-89dc-a76f289a1a2b' with name 'v++_link_sobel'
+06/14/26 20:06:59: SYSTEM_DIAGRAM: closing session for UUID 'cd029b80-7091-4094-89dc-a76f289a1a2b' with name 'v++_link_sobel'
+06/14/26 20:06:59: STOP_SERVER received, server token: ad6413b4-81bf-4e1e-b8df-6dcaeb5b05f7, passed token: ad6413b4-81bf-4e1e-b8df-6dcaeb5b05f7
+06/14/26 20:06:59: Socket received request to stop server.
+06/14/26 20:06:59: Dispatch Server: do_await_stop
+06/14/26 20:06:59: SERVER: destructor for server bound to port 61809
+06/14/26 20:10:40: Running xcd server. This server was built by gradle.
+06/14/26 20:10:40: Server was asked to start on port: '51593'
+06/14/26 20:10:40: Server is using token UUID: 'a62d3ef9-b46c-413f-837e-c8db2efdb387'
+06/14/26 20:10:40: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+06/14/26 20:10:40: Attempting to start server on port '51593'
+06/14/26 20:10:40: Running Dispatch Server
+06/14/26 20:10:40: Version 2.2.0
+06/14/26 20:10:42: Dispatch Server: Accepted socket connection from client
+06/14/26 20:10:42: Starting Socket connection
+06/14/26 20:10:42: EXCHANGE_TOKEN received, server token: a62d3ef9-b46c-413f-837e-c8db2efdb387, passed token: a62d3ef9-b46c-413f-837e-c8db2efdb387
+06/14/26 20:10:43: DISPATCH_HANDLER: Adding handler from function makeHandler in library xv_system_diagram
+06/14/26 20:10:43: SESSION_MGR: creating session with session uuid: 'ea4df3a3-59d6-446c-ac04-13e91c8d0f12' and name 'v++_link_sobel'
+06/14/26 20:10:43: KERNEL_SVC: creating session with uuid: 'ea4df3a3-59d6-446c-ac04-13e91c8d0f12' and name 'v++_link_sobel'
+06/14/26 20:10:43: GUIDANCE_SMGR: creating guidance session with uuid: 'ea4df3a3-59d6-446c-ac04-13e91c8d0f12' and name 'v++_link_sobel'
+06/14/26 20:10:43: SYSTEM_DIAGRAM: creating session with uuid: 'ea4df3a3-59d6-446c-ac04-13e91c8d0f12' and name 'v++_link_sobel'
+06/14/26 20:10:48: SESSION_MGR: closing session for UUID 'ea4df3a3-59d6-446c-ac04-13e91c8d0f12' with name 'v++_link_sobel'
+06/14/26 20:10:48: KERNEL_SVC: closing session for UUID 'ea4df3a3-59d6-446c-ac04-13e91c8d0f12' with name 'v++_link_sobel'
+06/14/26 20:10:48: GUIDANCE_SMGR: closing session for UUID 'ea4df3a3-59d6-446c-ac04-13e91c8d0f12' with name 'v++_link_sobel'
+06/14/26 20:10:48: SYSTEM_DIAGRAM: closing session for UUID 'ea4df3a3-59d6-446c-ac04-13e91c8d0f12' with name 'v++_link_sobel'
+06/14/26 20:10:48: STOP_SERVER received, server token: a62d3ef9-b46c-413f-837e-c8db2efdb387, passed token: a62d3ef9-b46c-413f-837e-c8db2efdb387
+06/14/26 20:10:48: Socket received request to stop server.
+06/14/26 20:10:48: Dispatch Server: do_await_stop
+06/14/26 20:10:48: SERVER: destructor for server bound to port 51593
+06/14/26 20:11:56: Running xcd server. This server was built by gradle.
+06/14/26 20:11:56: Server was asked to start on port: '60515'
+06/14/26 20:11:56: Server is using token UUID: '939be2fc-2725-4074-baa1-cc6e90496033'
+06/14/26 20:11:56: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+06/14/26 20:11:56: Attempting to start server on port '60515'
+06/14/26 20:11:56: Running Dispatch Server
+06/14/26 20:11:56: Version 2.2.0
+06/14/26 20:11:59: Dispatch Server: Accepted socket connection from client
+06/14/26 20:11:59: Starting Socket connection
+06/14/26 20:11:59: EXCHANGE_TOKEN received, server token: 939be2fc-2725-4074-baa1-cc6e90496033, passed token: 939be2fc-2725-4074-baa1-cc6e90496033
+06/14/26 20:11:59: DISPATCH_HANDLER: Adding handler from function makeHandler in library xv_system_diagram
+06/14/26 20:11:59: SESSION_MGR: creating session with session uuid: 'cbf3ec96-6c96-4f22-8fdf-43263b72ab3f' and name 'v++_link_sobel'
+06/14/26 20:11:59: KERNEL_SVC: creating session with uuid: 'cbf3ec96-6c96-4f22-8fdf-43263b72ab3f' and name 'v++_link_sobel'
+06/14/26 20:11:59: GUIDANCE_SMGR: creating guidance session with uuid: 'cbf3ec96-6c96-4f22-8fdf-43263b72ab3f' and name 'v++_link_sobel'
+06/14/26 20:11:59: SYSTEM_DIAGRAM: creating session with uuid: 'cbf3ec96-6c96-4f22-8fdf-43263b72ab3f' and name 'v++_link_sobel'
+06/14/26 20:12:04: SESSION_MGR: closing session for UUID 'cbf3ec96-6c96-4f22-8fdf-43263b72ab3f' with name 'v++_link_sobel'
+06/14/26 20:12:04: KERNEL_SVC: closing session for UUID 'cbf3ec96-6c96-4f22-8fdf-43263b72ab3f' with name 'v++_link_sobel'
+06/14/26 20:12:04: GUIDANCE_SMGR: closing session for UUID 'cbf3ec96-6c96-4f22-8fdf-43263b72ab3f' with name 'v++_link_sobel'
+06/14/26 20:12:04: SYSTEM_DIAGRAM: closing session for UUID 'cbf3ec96-6c96-4f22-8fdf-43263b72ab3f' with name 'v++_link_sobel'
+06/14/26 20:12:04: STOP_SERVER received, server token: 939be2fc-2725-4074-baa1-cc6e90496033, passed token: 939be2fc-2725-4074-baa1-cc6e90496033
+06/14/26 20:12:04: Socket received request to stop server.
+06/14/26 20:12:04: Dispatch Server: do_await_stop
+06/14/26 20:12:04: SERVER: destructor for server bound to port 60515
+06/14/26 20:16:15: Running xcd server. This server was built by gradle.
+06/14/26 20:16:15: Server was asked to start on port: '61594'
+06/14/26 20:16:15: Server is using token UUID: 'fd296748-e1f3-4a92-bd8f-08ddc494b825'
+06/14/26 20:16:15: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+06/14/26 20:16:15: Attempting to start server on port '61594'
+06/14/26 20:16:15: Running Dispatch Server
+06/14/26 20:16:15: Version 2.2.0
+06/14/26 20:16:18: Dispatch Server: Accepted socket connection from client
+06/14/26 20:16:18: Starting Socket connection
+06/14/26 20:16:18: EXCHANGE_TOKEN received, server token: fd296748-e1f3-4a92-bd8f-08ddc494b825, passed token: fd296748-e1f3-4a92-bd8f-08ddc494b825
+06/14/26 20:16:18: DISPATCH_HANDLER: Adding handler from function makeHandler in library xv_system_diagram
+06/14/26 20:16:18: SESSION_MGR: creating session with session uuid: '55a67164-611f-4f7c-9e61-fa2f64375a1f' and name 'v++_link_sobel'
+06/14/26 20:16:18: KERNEL_SVC: creating session with uuid: '55a67164-611f-4f7c-9e61-fa2f64375a1f' and name 'v++_link_sobel'
+06/14/26 20:16:18: GUIDANCE_SMGR: creating guidance session with uuid: '55a67164-611f-4f7c-9e61-fa2f64375a1f' and name 'v++_link_sobel'
+06/14/26 20:16:18: SYSTEM_DIAGRAM: creating session with uuid: '55a67164-611f-4f7c-9e61-fa2f64375a1f' and name 'v++_link_sobel'
+06/14/26 20:16:23: SESSION_MGR: closing session for UUID '55a67164-611f-4f7c-9e61-fa2f64375a1f' with name 'v++_link_sobel'
+06/14/26 20:16:23: KERNEL_SVC: closing session for UUID '55a67164-611f-4f7c-9e61-fa2f64375a1f' with name 'v++_link_sobel'
+06/14/26 20:16:23: GUIDANCE_SMGR: closing session for UUID '55a67164-611f-4f7c-9e61-fa2f64375a1f' with name 'v++_link_sobel'
+06/14/26 20:16:23: SYSTEM_DIAGRAM: closing session for UUID '55a67164-611f-4f7c-9e61-fa2f64375a1f' with name 'v++_link_sobel'
+06/14/26 20:16:23: STOP_SERVER received, server token: fd296748-e1f3-4a92-bd8f-08ddc494b825, passed token: fd296748-e1f3-4a92-bd8f-08ddc494b825
+06/14/26 20:16:23: Socket received request to stop server.
+06/14/26 20:16:23: Dispatch Server: do_await_stop
+06/14/26 20:16:23: SERVER: destructor for server bound to port 61594
+06/14/26 20:46:17: Running xcd server. This server was built by gradle.
+06/14/26 20:46:17: Server was asked to start on port: '61521'
+06/14/26 20:46:17: Server is using token UUID: '1e2c8edd-91e3-49e6-9b0d-a2f195797397'
+06/14/26 20:46:17: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+06/14/26 20:46:17: Attempting to start server on port '61521'
+06/14/26 20:46:17: Running Dispatch Server
+06/14/26 20:46:17: Version 2.2.0
+06/14/26 20:46:19: Dispatch Server: Accepted socket connection from client
+06/14/26 20:46:19: Starting Socket connection
+06/14/26 20:46:19: EXCHANGE_TOKEN received, server token: 1e2c8edd-91e3-49e6-9b0d-a2f195797397, passed token: 1e2c8edd-91e3-49e6-9b0d-a2f195797397
+06/14/26 20:46:20: DISPATCH_HANDLER: Adding handler from function makeHandler in library xv_system_diagram
+06/14/26 20:46:20: SESSION_MGR: creating session with session uuid: '3203abfe-f813-46e6-888b-3455ec5c1662' and name 'v++_compile_hls_sobel'
+06/14/26 20:46:20: KERNEL_SVC: creating session with uuid: '3203abfe-f813-46e6-888b-3455ec5c1662' and name 'v++_compile_hls_sobel'
+06/14/26 20:46:20: GUIDANCE_SMGR: creating guidance session with uuid: '3203abfe-f813-46e6-888b-3455ec5c1662' and name 'v++_compile_hls_sobel'
+06/14/26 20:46:20: SYSTEM_DIAGRAM: creating session with uuid: '3203abfe-f813-46e6-888b-3455ec5c1662' and name 'v++_compile_hls_sobel'
+06/14/26 20:47:42: SESSION_MGR: closing session for UUID '3203abfe-f813-46e6-888b-3455ec5c1662' with name 'v++_compile_hls_sobel'
+06/14/26 20:47:42: KERNEL_SVC: closing session for UUID '3203abfe-f813-46e6-888b-3455ec5c1662' with name 'v++_compile_hls_sobel'
+06/14/26 20:47:42: GUIDANCE_SMGR: closing session for UUID '3203abfe-f813-46e6-888b-3455ec5c1662' with name 'v++_compile_hls_sobel'
+06/14/26 20:47:42: SYSTEM_DIAGRAM: closing session for UUID '3203abfe-f813-46e6-888b-3455ec5c1662' with name 'v++_compile_hls_sobel'
+06/14/26 20:47:42: STOP_SERVER received, server token: 1e2c8edd-91e3-49e6-9b0d-a2f195797397, passed token: 1e2c8edd-91e3-49e6-9b0d-a2f195797397
+06/14/26 20:47:42: Socket received request to stop server.
+06/14/26 20:47:42: Dispatch Server: do_await_stop
+06/14/26 20:47:42: SERVER: destructor for server bound to port 61521
+06/14/26 20:48:07: Running xcd server. This server was built by gradle.
+06/14/26 20:48:07: Server was asked to start on port: '58040'
+06/14/26 20:48:07: Server is using token UUID: '007ed02a-70f3-46f1-be6b-ee80fc12616c'
+06/14/26 20:48:07: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+06/14/26 20:48:07: Attempting to start server on port '58040'
+06/14/26 20:48:07: Running Dispatch Server
+06/14/26 20:48:07: Version 2.2.0
+06/14/26 20:48:10: Dispatch Server: Accepted socket connection from client
+06/14/26 20:48:10: Starting Socket connection
+06/14/26 20:48:10: EXCHANGE_TOKEN received, server token: 007ed02a-70f3-46f1-be6b-ee80fc12616c, passed token: 007ed02a-70f3-46f1-be6b-ee80fc12616c
+06/14/26 20:48:10: DISPATCH_HANDLER: Adding handler from function makeHandler in library xv_system_diagram
+06/14/26 20:48:10: SESSION_MGR: creating session with session uuid: '4e45c1cd-ffb8-4455-93ae-3e850bbb42fd' and name 'v++_link_sobel'
+06/14/26 20:48:10: KERNEL_SVC: creating session with uuid: '4e45c1cd-ffb8-4455-93ae-3e850bbb42fd' and name 'v++_link_sobel'
+06/14/26 20:48:10: GUIDANCE_SMGR: creating guidance session with uuid: '4e45c1cd-ffb8-4455-93ae-3e850bbb42fd' and name 'v++_link_sobel'
+06/14/26 20:48:10: SYSTEM_DIAGRAM: creating session with uuid: '4e45c1cd-ffb8-4455-93ae-3e850bbb42fd' and name 'v++_link_sobel'
+06/14/26 20:48:18: SESSION_MGR: closing session for UUID '4e45c1cd-ffb8-4455-93ae-3e850bbb42fd' with name 'v++_link_sobel'
+06/14/26 20:48:18: KERNEL_SVC: closing session for UUID '4e45c1cd-ffb8-4455-93ae-3e850bbb42fd' with name 'v++_link_sobel'
+06/14/26 20:48:18: GUIDANCE_SMGR: closing session for UUID '4e45c1cd-ffb8-4455-93ae-3e850bbb42fd' with name 'v++_link_sobel'
+06/14/26 20:48:18: SYSTEM_DIAGRAM: closing session for UUID '4e45c1cd-ffb8-4455-93ae-3e850bbb42fd' with name 'v++_link_sobel'
+06/14/26 20:48:18: STOP_SERVER received, server token: 007ed02a-70f3-46f1-be6b-ee80fc12616c, passed token: 007ed02a-70f3-46f1-be6b-ee80fc12616c
+06/14/26 20:48:18: Socket received request to stop server.
+06/14/26 20:48:18: Dispatch Server: do_await_stop
+06/14/26 20:48:18: SERVER: destructor for server bound to port 58040
+06/14/26 21:40:05: Running xcd server. This server was built by gradle.
+06/14/26 21:40:05: Server was asked to start on port: '56460'
+06/14/26 21:40:05: Server is using token UUID: '00c97501-4a2b-4f96-b7bb-efc72c6dfd60'
+06/14/26 21:40:05: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+06/14/26 21:40:05: Attempting to start server on port '56460'
+06/14/26 21:40:05: Running Dispatch Server
+06/14/26 21:40:05: Version 2.2.0
+06/14/26 21:40:07: Dispatch Server: Accepted socket connection from client
+06/14/26 21:40:07: Starting Socket connection
+06/14/26 21:40:07: EXCHANGE_TOKEN received, server token: 00c97501-4a2b-4f96-b7bb-efc72c6dfd60, passed token: 00c97501-4a2b-4f96-b7bb-efc72c6dfd60
+06/14/26 21:40:08: DISPATCH_HANDLER: Adding handler from function makeHandler in library xv_system_diagram
+06/14/26 21:40:08: SESSION_MGR: creating session with session uuid: '47a1805a-bf41-40ae-b1fa-ef53fcdde372' and name 'v++_link_sobel'
+06/14/26 21:40:08: KERNEL_SVC: creating session with uuid: '47a1805a-bf41-40ae-b1fa-ef53fcdde372' and name 'v++_link_sobel'
+06/14/26 21:40:08: GUIDANCE_SMGR: creating guidance session with uuid: '47a1805a-bf41-40ae-b1fa-ef53fcdde372' and name 'v++_link_sobel'
+06/14/26 21:40:08: SYSTEM_DIAGRAM: creating session with uuid: '47a1805a-bf41-40ae-b1fa-ef53fcdde372' and name 'v++_link_sobel'
+06/14/26 21:40:12: SESSION_MGR: closing session for UUID '47a1805a-bf41-40ae-b1fa-ef53fcdde372' with name 'v++_link_sobel'
+06/14/26 21:40:12: KERNEL_SVC: closing session for UUID '47a1805a-bf41-40ae-b1fa-ef53fcdde372' with name 'v++_link_sobel'
+06/14/26 21:40:12: GUIDANCE_SMGR: closing session for UUID '47a1805a-bf41-40ae-b1fa-ef53fcdde372' with name 'v++_link_sobel'
+06/14/26 21:40:12: SYSTEM_DIAGRAM: closing session for UUID '47a1805a-bf41-40ae-b1fa-ef53fcdde372' with name 'v++_link_sobel'
+06/14/26 21:40:12: STOP_SERVER received, server token: 00c97501-4a2b-4f96-b7bb-efc72c6dfd60, passed token: 00c97501-4a2b-4f96-b7bb-efc72c6dfd60
+06/14/26 21:40:12: Socket received request to stop server.
+06/14/26 21:40:12: Dispatch Server: do_await_stop
+06/14/26 21:40:12: SERVER: destructor for server bound to port 56460

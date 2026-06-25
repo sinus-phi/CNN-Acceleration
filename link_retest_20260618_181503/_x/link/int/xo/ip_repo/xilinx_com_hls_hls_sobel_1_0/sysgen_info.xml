@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AdditionalInfo>
+  <CTypeInfo>
+  </CTypeInfo>
+  <DesignConstraint>
+    <clk_period>8</clk_period>
+  </DesignConstraint>
+  <Machine>64</Machine>
+  <modelParameters>
+    <combinational>0</combinational>
+    <latency>16538</latency>
+    <II>16460 ~ 21288974</II>
+  </modelParameters>
+</AdditionalInfo>
